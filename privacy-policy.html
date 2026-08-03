@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Order Booking App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Privacy Policy — Order Booking App</h1>
+  <p class="meta">Last updated: 2 August 2026 &middot; Developer: NEST Logistics</p>
+</header>
+
+<h2>Overview</h2>
+<p>Order Booking App is an offline-first mobile application for field sales order booking. Your business records — orders, customers, products, bills and payments — are stored on your device and are not uploaded to our servers.</p>
+<p>The app is not, however, fully offline. It uses a cloud backend (Supabase) for licence activation, organisation setup, feature configuration, and sign-in records. The sections below set out exactly what is stored on the device and what is sent to our servers.</p>
+
+<h2>Information stored on your device</h2>
+<ul>
+  <li><strong>Customer information</strong> — names, phone numbers, addresses and area details you enter</li>
+  <li><strong>User accounts</strong> — usernames and passwords for the logins created within your organisation. Passwords are salted and hashed; plaintext passwords are never stored on the device</li>
+  <li><strong>Organisation information</strong> — organisation name, code and plan</li>
+  <li><strong>Order history</strong> — products, quantities, prices, customer details, statuses and dates</li>
+  <li><strong>Product inventory</strong> — names, prices, quantities, categories, schemes and company details</li>
+  <li><strong>Bills and collections</strong> — bill numbers, amounts, payment records, discounts and signatures</li>
+  <li><strong>Party payments</strong> — supplier invoices, payment amounts and payment details</li>
+  <li><strong>Profile photo</strong> — if you set one, it is stored in the local database and is never uploaded</li>
+  <li><strong>Device identifier</strong> — used for licence validation and device pairing (see below)</li>
+  <li><strong>Diagnostic logs</strong> — recent warnings and errors, kept on the device only</li>
+</ul>
+<div class="note warn">
+  <p style="margin:0"><strong>The local database is not encrypted at rest.</strong> Anyone with access to an unlocked device, or to a backup taken from it, could read it. Backups you create through the app are encrypted.</p>
+</div>
+
+<h2>Demo mode</h2>
+<p>The app includes a demonstration mode you can start from the activation screen without a licence key.</p>
+<ul>
+  <li>It runs entirely <strong>on your device</strong>, in a <strong>separate temporary database</strong> kept apart from any real data already on the device.</li>
+  <li>It is preloaded with <strong>fictional sample data</strong> — the customers, orders, bills and suppliers shown are invented for the demonstration and describe no real person or business.</li>
+  <li><strong>No account is created</strong>, and <strong>nothing is sent to our servers</strong>: licence checks, sign-in records, usage records and organisation syncing are all switched off for the duration.</li>
+  <li>The demonstration lasts 30 minutes. When it ends — whether it runs out, you exit it, or you simply close the app — <strong>the temporary database is deleted</strong>, along with anything created during it.</li>
+  <li>Backups, file export, QR code scanning, Wi-Fi sync and password changes are disabled during the demonstration.</li>
+</ul>
+<p>Demo mode collects no personal data of any kind.</p>
+
+<h2>Information sent to our servers</h2>
+<p>The following is transmitted to our cloud backend over an encrypted (HTTPS) connection:</p>
+<table>
+  <tr><th>Data</th><th>Purpose</th></tr>
+  <tr><td>Organisation contact details — owner's name, contact number, email address, postal address</td><td>Organisation setup and support</td></tr>
+  <tr><td>Sign-in records — device identifier, user ID, username, role, organisation ID, app version, database version, time of sign-in</td><td>Support and licence compliance</td></tr>
+  <tr><td>Usage records — the date and time a user last changed data on that device (an order, bill, payment, customer, party, product or user account). A single timestamp, sent roughly once a day; not which records were changed, searched for or viewed</td><td>Support and licence compliance</td></tr>
+  <tr><td>Licence records — device identifier, organisation ID, activation date, expiry date, status</td><td>Licence activation and validation</td></tr>
+  <tr><td>Organisation metadata — name, code, plan, status</td><td>Organisation configuration</td></tr>
+  <tr><td>Feature configuration</td><td>Enabling optional features for your organisation</td></tr>
+  <tr><td>Master administrator credentials — username and password, where an organisation uses a centrally managed master administrator account</td><td>Sign-in verification</td></tr>
+</table>
+<p>One sign-in record is kept per user, per device, and is updated on each subsequent sign-in.</p>
+<p><strong>Your business records are not sent to our servers.</strong> Orders, customers, products, bills, party payments and signatures stay on your device.</p>
+<p>We use this data to activate and validate licences, to configure your organisation, and to see when and where the app is being used for support and licence-compliance purposes. We do not sell it, and we do not share it with advertisers or data brokers. None of it is transmitted while the app is in demo mode.</p>
+<p>A plain-English summary of the same data, mapped to the categories Google Play uses, is on our <a href="data-safety.html">data safety page</a>.</p>
+
+<h2>Device identifier</h2>
+<p>The app reads a device identifier to bind your licence to a specific device:</p>
+<ul>
+  <li>On Android this is the system-provided Android ID (<code>Settings.Secure.ANDROID_ID</code>). <strong>It persists across app reinstalls and is reset only by a factory reset.</strong></li>
+  <li>On iOS this is the vendor identifier (<code>identifierForVendor</code>).</li>
+  <li>If neither is available, a fallback identifier is derived from the device brand, model and OS version.</li>
+</ul>
+<p>This identifier is sent to our servers as part of the licence and sign-in records described above, where it is associated with your username and organisation. It is used for licence enforcement, device pairing and support — not for advertising, cross-app tracking or profiling. The app contains no advertising identifier and no advertising SDKs.</p>
+
+<h2>Analytics and tracking</h2>
+<p>The app contains <strong>no third-party analytics, advertising or crash-reporting SDKs</strong>. No data is shared with any analytics provider.</p>
+<p>We do keep the first-party sign-in and usage records described above, which tell us which devices and users are active in each organisation, and when each was last used. If you consider that to be usage tracking, it is — we describe it here rather than claiming the app collects nothing.</p>
+
+<h2>Data transfer between your devices</h2>
+<ul>
+  <li><strong>QR codes</strong> — used for onboarding administrators and agents, and for sharing credentials during device pairing. Requires physical proximity.</li>
+  <li><strong>Wi-Fi sync (desktop companion)</strong> — when you switch it on, the app runs a small server on your local network so a paired desktop application can read your organisation's orders, bills, party bills, customers, parties and products.</li>
+</ul>
+<div class="note warn">
+  <p style="margin:0">Wi-Fi sync is <strong>switched off by default</strong> and must be enabled by a user each time. Pairing requires a one-time code shown on the phone and confirmed by tapping Confirm. <strong>Traffic on your local network is not encrypted</strong>, so only enable it on a network you trust — not on public or shared Wi-Fi.</p>
+</div>
+<p>Exported reports, bills and CSV files can be shared through your device's own sharing features (email, messaging apps, and so on) at your discretion. Once shared, they are outside our control.</p>
+
+<h2>Permissions</h2>
+<ul>
+  <li><strong>Camera</strong> — scanning QR codes for inventory, device onboarding and agent pairing. Accessed only when you open the scanner.</li>
+  <li><strong>Photos</strong> — selecting a profile picture. The image is stored locally and never uploaded.</li>
+  <li><strong>Storage / files</strong> — exporting reports, importing CSV files, and creating or restoring encrypted backups.</li>
+  <li><strong>Local network (Wi-Fi multicast)</strong> — discovering the desktop companion app for Wi-Fi sync.</li>
+  <li><strong>Internet</strong> — licence validation, organisation sync and feature configuration.</li>
+</ul>
+<p>The app does <strong>not</strong> request location, contacts, microphone, SMS or call-log access.</p>
+
+<h2>Data retention and deletion</h2>
+<p>On the device:</p>
+<ul>
+  <li>Orders older than two months are deleted automatically at startup; orders older than one month are marked inactive</li>
+  <li>Customer records with no associated orders are removed during startup cleanup</li>
+  <li>Uninstalling the app removes all locally stored data</li>
+</ul>
+<p>Deleting your account and data:</p>
+<ul>
+  <li><strong>In the app</strong> — Settings &rarr; Account &rarr; Delete Account</li>
+  <li><strong>On the web</strong> — <a href="delete-account.html">submit a deletion request</a> without using the app</li>
+</ul>
+<p>Requests submitted through the web form are actioned within 30 days. We may retain a minimal record of a licence transaction where we are required to do so for legal or accounting purposes; that record contains the organisation and licence identifiers, not your business data.</p>
+
+<h2>Children's privacy</h2>
+<p>This app is intended for business use by field sales teams and is not directed at children under 13. We do not knowingly collect information from children.</p>
+
+<h2>Changes to this policy</h2>
+<p>Changes will be published on this page and reflected in future app updates. The "last updated" date at the top of this page records the most recent revision.</p>
+
+<h2>Contact</h2>
+<p>Questions or concerns about this privacy policy, or requests relating to your data:<br>
+<strong>NEST Logistics</strong><br>
+<a href="mailto:contact@nestlogistics.in">contact@nestlogistics.in</a></p>
+
+<footer>
+  <p><a href="index.html">Home</a> &middot; <a href="delete-account.html">Delete your account</a> &middot; <a href="terms.html">Terms of service</a> &middot; <a href="data-safety.html">Data safety</a></p>
+  <p>&copy; 2026 NEST Logistics. All rights reserved.</p>
+</footer>
+
+</main>
+</body>
+</html>
