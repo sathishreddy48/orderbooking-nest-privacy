@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the App — Order Booking App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<header>
+  <h1>About the app</h1>
+  <p class="meta">Order Booking App &middot; NEST Logistics &middot; Last updated 5 August 2026</p>
+</header>
+
+<p>Order Booking App lets a field sales team take orders, raise bills and record collections on a phone. It is <strong>offline-first</strong>: everything works with no connection at all, and the parts that need our servers — licensing, organisation setup and feature configuration — are the exception rather than the rule.</p>
+
+<p>This page describes what the app does today. Anything that is planned but not built is in its own section at the end, clearly marked.</p>
+
+<h2>What the app does today</h2>
+
+<h3>Orders and inventory</h3>
+<ul>
+  <li><strong>Orders</strong> — create and track sales orders through Pending, Confirmed and Delivered</li>
+  <li><strong>Inventory</strong> — a product catalogue with categories, pricing and stock levels</li>
+  <li><strong>Customers and parties</strong> — contact details, addresses and order history, with a shared customer picker so a bill and an order point at the same record</li>
+  <li><strong>Beat coverage</strong> — territory and route coverage reporting</li>
+</ul>
+
+<h3>Billing and collections</h3>
+<ul>
+  <li><strong>Bills</strong> — raise a bill against a customer, apply discounts, and record payments against it</li>
+  <li><strong>Collections</strong> — date-wise and customer-wise collection reports</li>
+  <li><strong>Party payments</strong> — outgoing payments to suppliers, with invoice and discount tracking</li>
+</ul>
+
+<h3>Getting data in and out</h3>
+<ul>
+  <li><strong>CSV bulk import</strong> — inventory, customers, bills and party bills, in merge or replace mode</li>
+  <li><strong>Export and share</strong> — reports and bills as text or CSV, shared through WhatsApp or any other app on the phone</li>
+  <li><strong>Encrypted backup and restore</strong> — a full backup file you keep yourself. It is stored wherever you save it, which means it is also yours to look after</li>
+  <li><strong>Wi-Fi device sync</strong> — transfer data between your own devices over the local network, without it passing through us</li>
+</ul>
+
+<h3>Accounts and access</h3>
+<ul>
+  <li><strong>Four roles</strong> — Product Owner, Super Admin, Admin and Agent, in that order of authority. How many of each an organisation may have comes from its licence</li>
+  <li><strong>QR device onboarding</strong> — add an agent's device by scanning a code, with an approval step, and no internet required</li>
+  <li><strong>Passwords</strong> — salted and hashed on the device; never stored or sent in plain text, and never uploaded to our servers</li>
+  <li><strong>Account deletion</strong> — delete your login, or the whole organisation, from <strong>Settings &rarr; Account</strong>. See <a href="delete-account.html">the deletion page</a> for all three routes</li>
+</ul>
+
+<h3>Trying it without a licence</h3>
+<p><strong>Demo mode</strong> opens a 30-minute sandbox with sample data, running entirely on the device in a temporary database. Nothing is saved, nothing is uploaded, and it ends when you close the app. It exists so the app can be evaluated without a licence key.</p>
+
+<h2>Planned — not in the app yet</h2>
+
+<div class="note">
+  <p style="margin:0"><strong>Selectable time zones.</strong> The app is currently fixed to Indian Standard Time (IST, UTC+5:30). Settings shows the active zone but does not let you change it. Choosing a zone is planned; until then every date and time in the app and in the database is IST.</p>
+</div>
+
+<h2>What stays true</h2>
+<ul>
+  <li>Your orders, bills, payments, customers, parties and products live in a database on the device. They are not uploaded to us</li>
+  <li>The app works with no connection. Licence activation, organisation setup and feature configuration are the only things that need one</li>
+  <li>There is no advertising, no analytics SDK and no third-party tracking in the app</li>
+  <li>The local database is <strong>not encrypted at rest</strong> — device lock and full-device encryption are what protect it. This matters if a phone is lost or shared</li>
+  <li>Backups you export are encrypted, but they live wherever you put them and are outside our control</li>
+</ul>
+
+<p>The <a href="privacy-policy.html">privacy policy</a> sets out exactly what is stored on the device and what reaches our servers, and the <a href="data-safety.html">data safety summary</a> is the same thing in the form Google Play asks for.</p>
+
+<h2>Questions</h2>
+<p>Questions about the app, your licence, or your data:<br>
+<a href="mailto:contact@nestlogistics.in?subject=Order%20Booking%20App">contact@nestlogistics.in</a></p>
+
+<footer>
+  <p><a href="index.html">Home</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="delete-account.html">Delete account</a> &middot; <a href="terms.html">Terms of service</a> &middot; <a href="data-safety.html">Data safety</a></p>
+  <p>&copy; 2026 NEST Logistics. All rights reserved.</p>
+</footer>
+
+</main>
+</body>
+</html>

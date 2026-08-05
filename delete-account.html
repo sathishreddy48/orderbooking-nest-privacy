@@ -30,7 +30,7 @@
   <tr><th>Option</th><th>What is deleted</th><th>What is kept</th></tr>
   <tr>
     <td><strong>Delete My Account</strong><br>(available to every user except the centrally managed Product Owner account)</td>
-    <td>Your login on that device, your activity record on that device, and your sign-in record on our servers</td>
+    <td>Your login on that device, your activity record on that device, and the sign-in record we hold <em>for that device</em>. If you have signed in on more than one device, run it on each — a sign-in record is per device, so the others are unaffected</td>
     <td>The organisation and its orders, bills, customers and other users</td>
   </tr>
   <tr>
@@ -45,7 +45,7 @@
 </div>
 
 <div class="note">
-  <p style="margin:0"><strong>Product Owner (master administrator) accounts.</strong> This account is managed centrally rather than on the device, so the app will not delete it — it says so and points you here. Use the email request below instead. A Product Owner can still delete the organisation and all its data from within the app.</p>
+  <p style="margin:0"><strong>Product Owner (master administrator) accounts.</strong> This account is managed centrally rather than on the device, so the app does not offer deletion for it at all — the Account section of Settings is not shown to a Product Owner, and neither <em>Delete My Account</em> nor <em>Delete Organisation And All Data</em> can be reached from that sign-in. Use <a href="#email">the email request</a> below instead, for your own account or for the whole organisation.</p>
 </div>
 
 <h2>Option 2 — Ask us to delete it for you, from the app</h2>
@@ -59,7 +59,17 @@
 <p>The request itself records your organisation, your username, your user identifier and the device it was sent from, so that we can verify who asked and confirm the work when it is done. We keep that record after the deletion as proof the request was made and actioned — it holds no business data.</p>
 <p>Sending a second request while one is still open does nothing; the app tells you the existing request is already in progress.</p>
 
-<h2>Option 3 — Request deletion by email</h2>
+<h3>While you wait</h3>
+<p>The request is <strong>recorded</strong>, not acted on the moment you send it. Nothing of yours is removed until we action it, and in the meantime the app carries on working exactly as before. You do not have to do anything else. Two things are available to you during those days:</p>
+<ul>
+  <li><strong>Sign out</strong> at any time. It ends the session on the device and does not cancel or affect the request</li>
+  <li><strong>Uninstall the app</strong> to remove the copy of your data held on that device. Android deletes the app's private storage along with it, and it takes effect immediately — you do not have to wait for us</li>
+</ul>
+<div class="note">
+  <p style="margin:0">There is no in-app button that wipes the local database. <strong>Uninstalling is what clears the device</strong>, and a deletion request never touches it — the request covers what we hold on our servers. Doing both is what removes everything.</p>
+</div>
+
+<h2 id="email">Option 3 — Request deletion by email</h2>
 <p>If you cannot access the app — for example you no longer have the device, your account has been disabled, or you sign in as the Product Owner — email us and we will action the request for you.</p>
 
 <div class="note">
@@ -89,7 +99,7 @@
 <p>Any backup files you exported yourself are stored wherever you saved them and are outside our control. Delete those separately.</p>
 
 <footer>
-  <p><a href="index.html">Home</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of service</a> &middot; <a href="data-safety.html">Data safety</a></p>
+  <p><a href="index.html">Home</a> &middot; <a href="about.html">About the app</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of service</a> &middot; <a href="data-safety.html">Data safety</a></p>
   <p>&copy; 2026 NEST Logistics. All rights reserved.</p>
 </footer>
 

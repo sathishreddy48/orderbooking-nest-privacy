@@ -8,12 +8,17 @@ to be publicly reachable over https; the rest round out the site.
 | `privacy-policy.html` | App content → **Privacy policy** |
 | `delete-account.html` | App content → **Data deletion** |
 | `index.html` | Store listing → **Contact website** |
+| `about.html` | — (what the app does today vs what is only planned) |
 | `terms.html` | — (linked from the site; not required by Play) |
 | `data-safety.html` | — (public mirror of the **Data safety** form answers) |
 
 All are plain static HTML with one shared stylesheet. No JavaScript, no fonts,
 no CDN, no analytics — Play reviewers and users read these pages, so they load
 nothing third-party.
+
+Every page ends with the same footer row — Home · About the app · Privacy policy ·
+Delete account · Terms of service · Data safety, each page omitting itself — so
+any page reaches every other. A new page has to be added to all of them.
 
 `.nojekyll` is required: GitHub Pages runs Jekyll by default, which silently
 drops files and folders whose names begin with an underscore. Keep it, and avoid
