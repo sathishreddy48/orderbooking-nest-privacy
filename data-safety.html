@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data Safety Summary — Order Booking App</title>
+<title>Data Safety Summary — VitaraOne Order Booking</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
 
 <header>
   <h1>Data safety summary</h1>
-  <p class="meta">Order Booking App &middot; NEST Logistics &middot; Last updated 5 August 2026</p>
+  <p class="meta">VitaraOne Order Booking &middot; Powered by NEST Logistics &middot; Last updated 5 December 2026</p>
 </header>
 
 <p>This page restates, in plain English, the Data Safety declaration we make on Google Play. It is a summary — the <a href="privacy-policy.html">privacy policy</a> is the authoritative document, and it is broader than this page because Google's form asks only about <em>user</em> data.</p>
@@ -27,28 +27,32 @@
 </table>
 
 <h2>What we collect</h2>
-<p>For every row below: collected <strong>yes</strong>, shared with third parties <strong>no</strong>, processed ephemerally <strong>no</strong>, deletion can be requested <strong>yes</strong>, encrypted in transit <strong>yes</strong>. Each is required for the app to function rather than optional.</p>
+<p>For every row below: collected <strong>yes</strong>, shared with third parties <strong>no</strong>, processed ephemerally <strong>no</strong>, deletion can be requested <strong>yes</strong>, encrypted in transit <strong>yes</strong>. Each is required rather than optional — including the demonstration registration described under <em>Demo mode</em> below, which cannot be declined while still starting the demonstration.</p>
 <table>
   <tr><th>Google Play data type</th><th>What is actually sent</th><th>Why</th></tr>
-  <tr><td>Personal info &rarr; <strong>Name</strong></td><td>The organisation owner's name, entered during organisation setup</td><td>App functionality</td></tr>
-  <tr><td>Personal info &rarr; <strong>Email address</strong></td><td>The organisation owner's email address</td><td>App functionality</td></tr>
-  <tr><td>Personal info &rarr; <strong>Phone number</strong></td><td>The organisation owner's contact number</td><td>App functionality</td></tr>
-  <tr><td>Personal info &rarr; <strong>Address</strong></td><td>The organisation owner's postal address</td><td>App functionality</td></tr>
+  <tr><td>Personal info &rarr; <strong>Name</strong></td><td>The organisation owner's name, entered during organisation setup. Also the first and last name you give before starting the demonstration (see <em>Demo mode</em>). Also your organisation's customers' names and proprietor names, under <strong>Cloud order sync</strong> (see <em>Customers</em> below)</td><td>App functionality &middot; Marketing &middot; Developer communications</td></tr>
+  <tr><td>Personal info &rarr; <strong>Email address</strong></td><td>The organisation owner's email address. Also the email address you give before starting the demonstration (see <em>Demo mode</em>). Also your customers' email addresses under Cloud order sync</td><td>App functionality &middot; Marketing &middot; Developer communications</td></tr>
+  <tr><td>Personal info &rarr; <strong>Phone number</strong></td><td>The organisation owner's contact number. Also your customers' phone numbers under Cloud order sync</td><td>App functionality</td></tr>
+  <tr><td>Personal info &rarr; <strong>Address</strong></td><td>The organisation owner's postal address. Also your customers' addresses and areas under Cloud order sync</td><td>App functionality</td></tr>
   <tr><td>Personal info &rarr; <strong>User IDs</strong></td><td>User ID, username, role and organisation ID, in the sign-in record. The same identifiers, plus the device identifier and the time you asked, are recorded when you send a <strong>Delete My Data</strong> request</td><td>App functionality &middot; Fraud prevention and compliance</td></tr>
-  <tr><td>Personal info &rarr; <strong>Other info</strong></td><td>Master administrator username and password, sent to our verification service at sign-in, where an organisation uses a centrally managed master administrator account</td><td>Account management &middot; Fraud prevention and compliance</td></tr>
+  <tr><td>Personal info &rarr; <strong>Other info</strong></td><td>Product Owner username and password, sent to our verification service at sign-in (the Product Owner account is managed centrally)</td><td>Account management &middot; Fraud prevention and compliance</td></tr>
   <tr><td>Device or other IDs &rarr; <strong>Device or other IDs</strong></td><td>On Android, the system Android ID (<code>Settings.Secure.ANDROID_ID</code>) — it <strong>persists across app reinstalls</strong> and is reset only by a factory reset. On iOS, the vendor identifier</td><td>App functionality &middot; Fraud prevention and compliance</td></tr>
-  <tr><td>App activity &rarr; <strong>Other actions</strong></td><td>A single "last active" timestamp per user, per device, sent roughly once a day. Not which records were changed, not what was searched for, not which screens were viewed</td><td>App functionality &middot; Fraud prevention and compliance</td></tr>
+  <tr><td>App activity &rarr; <strong>Other actions</strong></td><td>A single "last active" timestamp per user, sent roughly once a day. Not which records were changed, not what was searched for, not which screens were viewed. For the demonstration: when it was last started on the device, how many times, from which entry point, and how long the last session ran, how it ended and which demonstration role was last on screen</td><td>App functionality &middot; Fraud prevention and compliance</td></tr>
+  <tr><td>Financial info &rarr; <strong>Purchase history</strong></td><td>Orders — only when your organisation has <strong>Cloud order sync</strong> switched on (off by default): order number, date, status, total, remarks, the customer name and phone number recorded on the order, the agent name, and each line (product, price, quantity, scheme). Stored separated by organisation, readable only by that organisation's devices and its linked desktop application, deleted 90 days after the order date. Also bills and the payments collected against them under the same switch: bill number, date, customer name, amounts due, paid and discounted, status, remarks, agent name, linked order number and next collection date; each payment's amount, discount, date, receipt number, remarks and the name of the user who collected it (not signatures); on each bill and payment, the name of the user who created it and who last changed it, and whether on a phone or the desktop application (an edited payment is kept, marked replaced); and the display names and roles of the organisation's desktop users, never their PINs. Stored and protected like orders, kept while the organisation uses Cloud order sync and deleted with the organisation. Also, under the same switch and only to and from the Super Admin's devices, the bills received from parties (suppliers) and the payments made against them: bill number, invoice date, party name, total, amounts paid and discounted, status and remarks; each payment's amount, discount, date, payment details, receipt number and remarks</td><td>App functionality</td></tr>
+  <tr><td>Personal info &rarr; <strong>Other info</strong> (Customers)</td><td>Customers — only under <strong>Cloud order sync</strong>: each customer's name, phone, address, area, notes, shop flag, email, proprietor name, tax identification number and business details, its identifiers in this app, the desktop application and an external system such as GT, and when each last synchronised it. Stored separated by organisation, readable only by that organisation's devices and its linked desktop application, kept while the organisation uses Cloud order sync and deleted with the organisation. Also parties (suppliers and distributors), only under the same switch and only to and from the Super Admin's and Admins' devices: each party's name, mobile number, address, area, remarks, email, proprietor name, tax identification number, business details and identifiers, stored and deleted the same way</td><td>App functionality</td></tr>
+  <tr><td>Personal info &rarr; <strong>Name &middot; Email address &middot; Phone number &middot; Address &middot; User IDs &middot; Other info</strong> (Staff accounts)</td><td>Staff accounts — only under <strong>Cloud order sync</strong>: the logins of your organisation's Super Admin, Admins and agents — username, role, name, mobile number, email address, address, user code, whether the account is active, who created it, and its password <strong>in salted and hashed form only</strong>, never the password itself. Profile photos are not uploaded. Stored separated by organisation, readable only by that organisation's approved devices (an agent's device never receives an administrator's hash), deleted with the account or the organisation</td><td>App functionality &middot; Account management</td></tr>
+  <tr><td>Device or other IDs &middot; App info and performance (Device approvals)</td><td>Device approvals — only under <strong>Cloud order sync</strong>: before a device may exchange the organisation's data it asks to join, with its device identifier, manufacturer and model, Android version, app version and the username and role signed in on it. The organisation's Super Admin or the Product Owner approves or rejects it. Only a one-way hash of the device key is stored. Deleted with the organisation</td><td>App functionality &middot; Fraud prevention, security and compliance</td></tr>
   <tr><td>App info and performance &rarr; <strong>Other app performance data</strong></td><td>App version and database version, in the sign-in record</td><td>App functionality</td></tr>
 </table>
 
 <h2>What we do not collect — it stays on your device</h2>
 <p>These are declared as <strong>not collected</strong> because they never leave your device:</p>
 <ul>
-  <li>Orders and order history</li>
-  <li>Customers — names, phone numbers, addresses, area details</li>
-  <li>Products and inventory</li>
-  <li>Bills and collections, including signatures</li>
-  <li>Party payments and supplier invoices</li>
+  <li>Orders and order history — <em>unless</em> your organisation switches on Cloud order sync (see <em>Purchase history</em> above)</li>
+  <li>Customers — names, phone numbers, addresses, area details — <em>unless</em> your organisation switches on Cloud order sync (see <em>Customers</em> above)</li>
+  <li>Stock quantities. The product list itself (name, category, company, price, scheme, product code and its identifiers) is uploaded under Cloud order sync; it is business data, not user data, so it has no Data Safety category</li>
+  <li>Bills and collections — <em>unless</em> your organisation switches on Cloud order sync (see <em>Purchase history</em> above). Collection signatures are never uploaded</li>
+  <li>Party payments and supplier invoices — <em>unless</em> your organisation switches on Cloud order sync (see <em>Purchase history</em> above)</li>
   <li>Your profile photo</li>
   <li>Diagnostic logs</li>
 </ul>
@@ -73,7 +77,9 @@
 </div>
 
 <h2>Demo mode</h2>
-<p>The app's 30-minute demonstration mode collects and transmits nothing at all — no account, no licence check, no sign-in or usage record — and its temporary database is deleted when the demonstration ends. It adds no data type to this page.</p>
+<p>The app's 30-minute demonstration mode creates no account, performs no licence check, writes no sign-in or usage record, syncs no organisation and sends no business data — apart from one demo activity record per device (when the demonstration was started, how many times, and how long the last session ran and how it ended) — and its temporary database is deleted when the demonstration ends.</p>
+<p>It does, however, ask for one thing. <strong>The first time you start the demonstration on a device we ask for your email address, first name and last name, and for your agreement to the demonstration terms and to receiving product news and offers.</strong> Those details are stored on the device and, if you are online at that moment, on our server. Agreement is a single required consent: the demonstration cannot be started without it, and you are told so on the form before you provide anything. This is why the <strong>Name</strong> and <strong>Email address</strong> rows above list marketing among their purposes.</p>
+<p>You can have the details deleted at any time — while a demonstration is running, open <strong>Settings &rarr; Account &rarr; Delete Account</strong>, which ends the demonstration and removes them from the device and from our server; or <a href="delete-account.html">request it without the app</a>. The demonstration's sample data is fictional and is deleted when the demonstration ends either way.</p>
 
 <h2>Contact</h2>
 <p>Questions about anything on this page:<br>
