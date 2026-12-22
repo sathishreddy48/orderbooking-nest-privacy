@@ -6,26 +6,36 @@
 <title>Delete Your Account and Data — VitaraOne Order Booking</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<main>
+<body id="top">
 
 <header>
   <h1>Delete your account and data</h1>
-  <p class="meta">VitaraOne Order Booking &middot; Powered by NEST Logistics &middot; Last updated 11 November 2026</p>
+  <p class="meta">VitaraOne Order Booking &middot; Powered by NEST Logistics &middot; Last updated 17 December 2026</p>
 </header>
+
+<div class="layout">
+<nav class="rail" aria-label="Sections">
+  <a href="#option-1-delete-in-the-app">Option 1 — Delete in the app</a>
+  <a href="#delete-my-data">Option 2 — Ask us to delete your organisation's data, from the app</a>
+  <a href="#email">Option 3 — Request deletion by email</a>
+  <a href="#what-happens-next">What happens next</a>
+  <a href="#what-we-may-keep-and-why">What we may keep, and why</a>
+</nav>
+
+<main>
 
 <p>You can delete your VitaraOne Order Booking account and the data associated with it in any of three ways. You do not need the app installed to make a request.</p>
 
-<h2>Option 1 — Delete in the app</h2>
-<p>This is immediate and does not require waiting for us.</p>
+<h2 id="option-1-delete-in-the-app">Option 1 — Delete in the app</h2>
+<p>This removes <strong>your own login</strong>. It is immediate and does not require waiting for us. To have the whole organisation and its data deleted, use <a href="#delete-my-data">Option 2</a> first.</p>
 <ol class="steps">
   <li>Open VitaraOne Order Booking and sign in</li>
   <li>Go to <strong>Settings &rarr; Account &rarr; Delete Account</strong></li>
   <li>Enter your password to confirm</li>
-  <li>Choose either <strong>Delete My Account</strong> or, if you are a Super Admin, <strong>Delete Organisation And All Data</strong></li>
+  <li>Choose <strong>Delete My Account</strong></li>
 </ol>
 
-<h3>What each option removes</h3>
+<h3>What it removes</h3>
 <table>
   <tr><th>Option</th><th>What is deleted</th><th>What is kept</th></tr>
   <tr>
@@ -34,32 +44,33 @@
     <td>The organisation and its orders, bills, customers and other users</td>
   </tr>
   <tr>
-    <td><strong>Delete Organisation And All Data</strong><br>(Super Admin and Product Owner only; you must also type the word <code>DELETE</code> to confirm)</td>
-    <td>Every order, bill, payment, customer, party, product and user account for the organisation, on the device and on our servers — including organisation contact details, licence records and sign-in records</td>
-    <td>Nothing of your business data. This cannot be undone</td>
+    <td><strong>Uninstalling the app</strong></td>
+    <td>Everything stored on that phone</td>
+    <td>Everything on our servers. Uninstalling never deletes it: sign in again after a reinstall and your organisation's data comes back</td>
   </tr>
 </table>
-
-<div class="note warn">
-  <p style="margin:0"><strong>Export a backup first</strong> if you may need the data later. Deleting an organisation removes the records for every user in it, not only your own.</p>
-</div>
 
 <div class="note">
   <p style="margin:0"><strong>Demonstration mode.</strong> If you tried the app through <em>View Demo</em>, we hold the name, email address and consent you gave on the form before the demonstration started, and a record of when you started the demonstration and how long it ran. Open <strong>Settings &rarr; Account &rarr; Delete Account</strong> while the demonstration is running: that ends the demonstration and removes those details and that record from the device and from our server, and tells you if the server copy could not be reached. The demonstration's sample data is fictional and is deleted when the demonstration ends either way. The <a href="#email">email request</a> below works too, at any time.</p>
 </div>
 
 <div class="note">
-  <p style="margin:0"><strong>Product Owner accounts.</strong> This account is managed centrally rather than on the device, so the app does not offer deletion for it at all — the Account section of Settings is not shown to a Product Owner, and neither <em>Delete My Account</em> nor <em>Delete Organisation And All Data</em> can be reached from that sign-in. Use <a href="#email">the email request</a> below instead, for your own account or for the whole organisation.</p>
+  <p style="margin:0"><strong>Product Owner accounts.</strong> This account is managed centrally rather than on the device, so the app does not offer deletion for it at all — the Account section of Settings is not shown to a Product Owner, and neither <em>Delete My Account</em> nor <em>Delete My Data</em> can be reached from that sign-in. Use <a href="#email">the email request</a> below instead, for your own account or for the whole organisation.</p>
 </div>
 
-<h2 id="delete-my-data">Option 2 — Ask us to delete it for you, from the app</h2>
-<p>If you would rather we handled the deletion than press the button yourself, you can send us the request from inside the app. Nothing is deleted at the moment you send it — the app keeps working normally until we action the request.</p>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="delete-my-data">Option 2 — Ask us to delete your organisation's data, from the app</h2>
+<p>This is for the <strong>Super Admin</strong> of the organisation only, and it is the only way the organisation's data is deleted from our servers; no other action in the app does it. Nothing is deleted at the moment you send it — the app keeps working normally until we action the request.</p>
 <ol class="steps">
-  <li>Open VitaraOne Order Booking and sign in as an Admin or Super Admin</li>
+  <li>Open VitaraOne Order Booking and sign in as the Super Admin</li>
   <li>Go to <strong>Settings &rarr; Account &rarr; Delete My Data</strong></li>
-  <li>Confirm the request</li>
+  <li>Enter your password, type the word <code>DELETE</code> and press <strong>Request Deletion</strong></li>
 </ol>
-<p>We will <strong>permanently delete your data within 7 days</strong>. The scope is the same as <em>Delete Organisation And All Data</em> in the table above: every order, bill, payment, customer, party, product and user account for the organisation, on our servers.</p>
+<p>We will <strong>permanently delete your data within 7 days</strong>. That covers every order, bill, payment, customer, party, product and user account for the organisation on our servers, including organisation contact details, licence records and sign-in records. It cannot be undone.</p>
+<div class="note warn">
+  <p style="margin:0"><strong>Export a backup first</strong> if you may need the data later. The request covers the records of every user in the organisation, not only your own.</p>
+</div>
 <p>The request itself records your organisation, your username, your user identifier and the device it was sent from, so that we can verify who asked and confirm the work when it is done. We keep that record after the deletion as proof the request was made and actioned — it holds no business data.</p>
 <p>Sending a second request while one is still open does nothing; the app tells you the existing request is already in progress.</p>
 
@@ -72,6 +83,8 @@
 <div class="note">
   <p style="margin:0">There is no in-app button that wipes the local database. <strong>Uninstalling is what clears the device</strong>, and a deletion request never touches it — the request covers what we hold on our servers. Doing both is what removes everything.</p>
 </div>
+
+<p class="totop"><a href="#top">Back to top</a></p>
 
 <h2 id="email">Option 3 — Request deletion by email</h2>
 <p>If you cannot access the app — for example you no longer have the device, your account has been disabled, or you sign in as the Product Owner — email us and we will action the request for you.</p>
@@ -89,24 +102,32 @@
 </ul>
 <p>We will ask you to confirm from an address associated with the organisation before we act, so that one person cannot delete another organisation's records.</p>
 
-<h2>What happens next</h2>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="what-happens-next">What happens next</h2>
 <ul>
-  <li>Data deleted in the app (Option 1) is removed from the device and from our servers in the same operation. If the server cannot be reached at that moment, the app tells you so and asks you to send the email request below so we can finish the server side — there is no background retry</li>
+  <li>A login deleted in the app (Option 1) is removed from the device and from our servers in the same operation. If the server cannot be reached at that moment, the app tells you so and asks you to send the email request below so we can finish the server side — there is no background retry</li>
   <li><strong>Delete My Data</strong> requests (Option 2) are actioned <strong>within 7 days</strong>. The request has to reach our server to count, so the app tells you if it could not be sent — if you see that, try again when you are online, or email us</li>
   <li>Email requests (Option 3) are actioned <strong>within 30 days</strong> of us verifying the request</li>
   <li>Deletion is permanent — we do not keep an archived copy of your business data</li>
 </ul>
 
-<h2>What we may keep, and why</h2>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="what-we-may-keep-and-why">What we may keep, and why</h2>
 <p>We may retain a minimal record of a licence transaction where we are required to for legal, tax or accounting purposes. That record contains organisation and licence identifiers only — not your orders, customers, bills or payments.</p>
-<p>Deleting an organisation in the app leaves the device's own licensing identifier in place, so the device can still be licensed again in future. It contains no personal or business data, and it is removed when you uninstall the app.</p>
+<p>Deleting an organisation leaves the device's own licensing identifier in place, so the device can still be licensed again in future. It contains no personal or business data, and it is removed when you uninstall the app.</p>
 <p>Any backup files you exported yourself are stored wherever you saved them and are outside our control. Delete those separately.</p>
 
+<p class="totop"><a href="#top">Back to top</a></p>
+
+</main>
+</div>
+
 <footer>
-  <p><a href="index.html">Home</a> &middot; <a href="about.html">About the app</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of service</a> &middot; <a href="data-safety.html">Data safety</a></p>
+  <p><a href="index.html">Home</a> &middot; <a href="about.html">About the app</a> &middot; <a href="user-guide.html">User guide</a> &middot; <a href="sample-csv.html">Sample CSV files</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="terms.html">Terms of service</a> &middot; <a href="data-safety.html">Data safety</a></p>
   <p>&copy; 2026 NEST Logistics. All rights reserved.</p>
 </footer>
 
-</main>
 </body>
 </html>

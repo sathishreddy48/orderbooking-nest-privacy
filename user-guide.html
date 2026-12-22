@@ -6,98 +6,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VitaraOne Order Booking: User Guide</title>
 <style>
-/* Layout: sticky test-run toolbar on top, section rail on the left, reading column on the right. */
+/* The look of the Microsoft privacy notice (2026-12-21): white page, Segoe UI, blue links, a plain side menu with a
+   grey line on its left. Light only on purpose. site/style.css carries the same values for the public pages. */
 :root{
-  --bg:#f6f8f8; --surface:#ffffff; --fg:#17232a; --muted:#5b6b73; --line:#dce4e6;
-  --accent:#0d6e6e; --accent-soft:#e2f1f0; --code-bg:#eef3f3;
+  --bg:#ffffff; --surface:#ffffff; --fg:#000000; --muted:#505050; --line:#d2d2d2;
+  --accent:#0067b8; --accent-soft:#e8f2fa; --code-bg:#f2f2f2;
   --pass:#1b7a3d; --pass-bg:#e4f4e9; --fail:#b42318; --fail-bg:#fbe9e7;
-  --block:#9a6700; --block-bg:#fdf3d8; --na:#5b6b73; --na-bg:#eceff0;
-  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --block:#8a5d00; --block-bg:#fdf3d8; --na:#5b6b73; --na-bg:#eceff0;
+  --font-body:"Segoe UI","Open Sans",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:Consolas,ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bar:0px; color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f1719; --surface:#162125; --fg:#e3ebec; --muted:#93a4aa; --line:#27363b;
-  --accent:#4fc1bc; --accent-soft:#16312f; --code-bg:#1c2a2e;
-  --pass:#5cd08a; --pass-bg:#15301f; --fail:#ff8a7a; --fail-bg:#3a1a17;
-  --block:#e8b84a; --block-bg:#352a10; --na:#93a4aa; --na-bg:#222e32; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0f1719; --surface:#162125; --fg:#e3ebec; --muted:#93a4aa; --line:#27363b;
-  --accent:#4fc1bc; --accent-soft:#16312f; --code-bg:#1c2a2e;
-  --pass:#5cd08a; --pass-bg:#15301f; --fail:#ff8a7a; --fail-bg:#3a1a17;
-  --block:#e8b84a; --block-bg:#352a10; --na:#93a4aa; --na-bg:#222e32; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{background:var(--surface);border-bottom:1px solid var(--line)}
-header.top .wrap{padding-block:28px 22px;max-width:1280px;margin:0 auto}
-.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:6px 0 8px;text-wrap:balance;font-weight:700}
+header.top .wrap{padding-block:20px 12px;max-width:1560px;margin:0 auto}
+.eyebrow{font-size:14px;color:var(--muted);margin-top:20px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.2;margin:4px 0 8px;text-wrap:balance;font-weight:600}
 .sub{color:var(--muted);max-width:70ch;margin:0}
 .toolbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
-.toolbar .wrap{max-width:1280px;margin:0 auto;padding-block:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.toolbar input[type=search]{flex:1 1 220px;min-width:0;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.toolbar .wrap{max-width:1560px;margin:0 auto;padding-block:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toolbar input[type=search]{flex:1 1 220px;min-width:0;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--fg)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:500 13px var(--font-body);padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.chip{font:500 13px var(--font-body);padding:6px 11px;border-radius:2px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .stats{display:flex;flex-wrap:wrap;gap:6px;font:500 12px var(--font-mono);font-variant-numeric:tabular-nums}
-.stat{padding:4px 8px;border-radius:6px}
+.stat{padding:4px 8px;border-radius:2px}
 .s-pass{background:var(--pass-bg);color:var(--pass)} .s-fail{background:var(--fail-bg);color:var(--fail)}
 .s-block{background:var(--block-bg);color:var(--block)} .s-na{background:var(--na-bg);color:var(--na)}
 .s-todo{background:var(--code-bg);color:var(--muted)}
-.btn{font:500 13px var(--font-body);padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.btn{font:500 13px var(--font-body);padding:7px 12px;border-radius:2px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .btn.danger{color:var(--fail)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.layout{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;padding-block:28px 64px}
-nav.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);align-self:start;max-height:calc(100vh - 90px);overflow:auto;display:flex;flex-direction:column;gap:2px;font-size:13.5px}
-nav.rail a{color:var(--muted);text-decoration:none;padding:4px 10px;border-left:2px solid transparent}
-nav.rail a:hover{color:var(--fg)}
-nav.rail a.l2{color:var(--fg);font-weight:600;margin-top:10px}
-nav.rail a.l3{padding-left:20px}
-nav.rail a.on{border-left-color:var(--accent);color:var(--accent)}
+.layout{max-width:1560px;margin:0 auto;display:grid;grid-template-columns:clamp(230px,26vw,400px) minmax(0,1fr);gap:clamp(36px,7vw,140px);padding-block:32px 64px}
+nav.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--bar) + 20px);align-self:start;max-height:calc(100vh - var(--bar) - 40px);overflow:auto;font-size:16px;line-height:1.5}
+nav.rail a{display:block;color:var(--accent);text-decoration:none;padding:9px 12px;border-left:4px solid var(--line);overflow-wrap:anywhere}
+nav.rail a:hover{text-decoration:underline}
+nav.rail.js .sub{display:none} nav.rail.js .open .sub{display:block}
+nav.rail a.l3{padding:5px 12px 5px 28px;font-size:14.5px}
+nav.rail a.on{border-left-color:var(--accent);font-weight:600}
+nav.rail .open a.l2{font-weight:600}
+.totop{margin:24px 0 0} main .totop a{text-decoration:none} main .totop a:hover{text-decoration:underline}
 main{min-width:0}
-main h2{font-size:23px;margin:48px 0 12px;padding-top:12px;border-top:1px solid var(--line);text-wrap:balance;scroll-margin-top:80px}
-main h2:first-of-type{margin-top:0}
-main h3{font-size:18px;margin:34px 0 10px;text-wrap:balance;scroll-margin-top:80px}
-main p,main li{max-width:75ch}
+main h1{font-size:30px;margin:64px 0 12px;scroll-margin-top:calc(var(--bar) + 20px)}
+main h2{font-size:25px;font-weight:600;line-height:1.3;margin:52px 0 16px;text-wrap:balance;scroll-margin-top:calc(var(--bar) + 20px)}
+main>h2:first-child{margin-top:0}
+main h3{font-size:19px;font-weight:600;margin:32px 0 10px;text-wrap:balance;scroll-margin-top:calc(var(--bar) + 20px)}
+main p,main li{max-width:965px}
 main a{color:var(--accent)}
-code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-pre{background:var(--code-bg);padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5}
-pre code{background:none;padding:0}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--code-bg);padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
+pre{background:var(--code-bg);padding:14px 16px;border-radius:2px;overflow-x:auto;font-size:13px;line-height:1.5}
+pre code{background:none;padding:0;font-size:1em}
 hr{display:none}
-.tscroll{overflow-x:auto;margin:12px 0 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;font-size:14px}
+.tscroll{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
-th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--bg);font-weight:600}
+th{font-weight:600;background:var(--code-bg)}
 tr:last-child td{border-bottom:none}
 table.cases td:first-child{font-family:var(--font-mono);font-size:13px;white-space:nowrap;font-weight:500}
 table.cases td:nth-child(2){white-space:nowrap;color:var(--muted);font-size:13px}
 table.cases td:nth-child(3){min-width:220px}
 table.cases td:nth-child(4){min-width:260px}
 table.cases td.res{white-space:nowrap}
-table.cases select{font:500 13px var(--font-body);padding:5px 6px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+table.cases select{font:500 13px var(--font-body);padding:5px 6px;border-radius:2px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
 tr.r-pass td:first-child{box-shadow:inset 3px 0 var(--pass)} tr.r-pass select{background:var(--pass-bg);color:var(--pass)}
 tr.r-fail td:first-child{box-shadow:inset 3px 0 var(--fail)} tr.r-fail select{background:var(--fail-bg);color:var(--fail)}
 tr.r-blocked td:first-child{box-shadow:inset 3px 0 var(--block)} tr.r-blocked select{background:var(--block-bg);color:var(--block)}
 tr.r-na td:first-child{box-shadow:inset 3px 0 var(--na)} tr.r-na select{background:var(--na-bg);color:var(--na)}
-.smoke-tag{display:inline-block;margin-left:6px;font:600 10px var(--font-body);letter-spacing:.06em;color:var(--accent);background:var(--accent-soft);padding:1px 5px;border-radius:4px;vertical-align:1px}
+.smoke-tag{display:inline-block;margin-left:6px;font:600 10px var(--font-body);letter-spacing:.06em;color:var(--accent);background:var(--accent-soft);padding:1px 5px;border-radius:2px;vertical-align:1px}
 .note{font-size:13px;color:var(--muted)}
 .empty{display:none;color:var(--muted);padding:12px}
 #copyArea{position:absolute;left:-9999px}
-.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:14px;z-index:40}
-@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}nav.rail{display:none}}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:2px;font-size:14px;z-index:40}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:32px}nav.rail{position:static;max-height:60vh}.toolbar{position:static}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-main h4{font-size:16px;margin:26px 0 8px;scroll-margin-top:80px}
-main h5,main h6{font-size:14.5px;margin:20px 0 6px;scroll-margin-top:80px}
-blockquote{margin:12px 0;padding:8px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+main h4{font-size:17px;font-weight:600;margin:26px 0 8px;scroll-margin-top:calc(var(--bar) + 20px)}
+main h5,main h6{font-size:16px;font-weight:600;margin:20px 0 6px;scroll-margin-top:calc(var(--bar) + 20px)}
+blockquote{margin:12px 0;padding:8px 14px;border-left:3px solid var(--accent);background:var(--accent-soft);}
 blockquote p{margin:6px 0}
-.callout{margin:14px 0;padding:10px 16px;border-left:4px solid var(--c);background:var(--b);border-radius:0 10px 10px 0;max-width:calc(75ch + 36px)}
+.callout{margin:14px 0;padding:10px 16px;border-left:4px solid var(--c);background:var(--b);max-width:965px}
 .callout p,.callout ul,.callout ol{margin:6px 0}
 .c-caution{--c:var(--fail);--b:var(--fail-bg)} .c-warning{--c:var(--block);--b:var(--block-bg)}
 .c-tip{--c:var(--pass);--b:var(--pass-bg)} .c-note,.c-important{--c:var(--accent);--b:var(--accent-soft)}
-.badge{display:inline-block;font-weight:600;font-size:12.5px;line-height:1.4;padding:2px 10px;border-radius:999px;background:var(--b);color:var(--c);white-space:nowrap}
+.badge{display:inline-block;font-weight:600;font-size:12.5px;line-height:1.4;padding:2px 10px;border-radius:2px;background:var(--b);color:var(--c);white-space:nowrap}
 .badge code{background:none;padding:0}
 .b-open,.row-open{--c:var(--fail);--b:var(--fail-bg)} .b-part,.row-part{--c:var(--block);--b:var(--block-bg)}
 .b-built,.row-built{--c:#1d5fbf;--b:#e3edfb} .b-done,.row-done{--c:var(--pass);--b:var(--pass-bg)}
@@ -106,15 +100,13 @@ tr[class^="row-"] td:first-child{box-shadow:inset 4px 0 var(--c)}
 pre.diff{padding:10px 0} pre.diff code{display:block;white-space:pre-wrap;overflow-wrap:anywhere} pre.diff code span{display:block;padding:1px 16px 1px 34px;text-indent:-18px}
 td.id{white-space:nowrap;font-weight:600}
 .d-add{background:var(--pass-bg);color:var(--pass)} .d-del{background:var(--fail-bg);color:var(--fail)} .d-meta{color:var(--muted)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.b-built,.row-built){--c:#86b6ff;--b:#172a45}}
-:root[data-theme="dark"] :is(.b-built,.row-built){--c:#86b6ff;--b:#172a45}
 pre.mermaid{background:var(--surface);border:1px solid var(--line);text-align:center}
-.embed iframe{width:100%;height:780px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-nav.docset{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-nav.docset a{font:500 13px var(--font-body);padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--fg);text-decoration:none}
-nav.docset a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.embed iframe{width:100%;height:780px;border:1px solid var(--line);background:var(--surface)}
+nav.docset{display:flex;flex-wrap:wrap;gap:4px 28px}
+nav.docset a{font-size:15px;padding:4px 0;color:var(--accent);text-decoration:none;border-bottom:2px solid transparent}
+nav.docset a:hover{text-decoration:underline}
+nav.docset a[aria-current]{color:var(--fg);font-weight:600;border-bottom-color:var(--accent)}
 main img{max-width:100%}
-body{margin:0}
 .shots{display:flex;flex-wrap:wrap;gap:20px;margin:16px 0 22px}
 .shots figure{margin:0;width:220px;max-width:100%}
 .shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:18px}
@@ -122,13 +114,12 @@ body{margin:0}
 .shots figcaption{margin-top:8px;font-size:13px;line-height:1.4;color:var(--muted)}
 main li{margin:5px 0}
 footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
-footer.site .wrap{max-width:1280px;margin:0 auto;padding-block:18px 32px}
+footer.site .wrap{max-width:1560px;margin:0 auto;padding-block:18px 32px}
 footer.site a{color:var(--accent)}
 @media print{
 @page{size:A4;margin:14mm}
-:root:root{--bg:#fff;--surface:#fff;--fg:#17232a;--muted:#5b6b73;--line:#cfd8da;--accent:#0d6e6e;--accent-soft:#e2f1f0;--code-bg:#eef3f3;--pass:#1b7a3d;--pass-bg:#e4f4e9;--fail:#b42318;--fail-bg:#fbe9e7;--block:#9a6700;--block-bg:#fdf3d8;color-scheme:light}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-nav.rail,footer.site{display:none}
+nav.rail,footer.site,.totop{display:none}
 .layout{display:block;padding-block:12px}
 main h2,main h3,main h4{break-after:avoid}
 .shots,.callout,tr,li{break-inside:avoid}
@@ -137,7 +128,7 @@ main h2,main h3,main h4{break-after:avoid}
 }
 </style>
 </head>
-<body>
+<body id="top">
 <header class="top"><div class="wrap">
   <div class="eyebrow">VitaraOne Order Booking · Help</div>
   <h1>VitaraOne Order Booking: User Guide</h1>
@@ -145,8 +136,9 @@ main h2,main h3,main h4{break-after:avoid}
 
 <div class="wrap"><div class="layout">
   <nav class="rail" aria-label="Sections">
-<a class="l2" href="#1-getting-started">1. Getting started</a>
+<div class="grp"><a class="l2" href="#1-getting-started">1. Getting started</a><div class="sub">
 <a class="l3" href="#install-the-app">Install the app</a>
+<a class="l3" href="#update-the-app">Update the app</a>
 <a class="l3" href="#start-a-free-trial">Start a free trial</a>
 <a class="l3" href="#activate-with-a-licence-key">Activate with a licence key</a>
 <a class="l3" href="#set-up-your-business">Set up your business</a>
@@ -154,11 +146,13 @@ main h2,main h3,main h4{break-after:avoid}
 <a class="l3" href="#sign-in-and-sign-out">Sign in and sign out</a>
 <a class="l3" href="#if-you-forgot-your-password">If you forgot your password</a>
 <a class="l3" href="#try-the-demo">Try the demo</a>
-<a class="l2" href="#2-finding-your-way-around">2. Finding your way around</a>
+</div></div>
+<div class="grp"><a class="l2" href="#2-finding-your-way-around">2. Finding your way around</a><div class="sub">
 <a class="l3" href="#the-home-screen">The home screen</a>
 <a class="l3" href="#find-something-in-a-list">Find something in a list</a>
 <a class="l3" href="#what-each-person-can-do">What each person can do</a>
-<a class="l2" href="#3-agent-guide">3. Agent guide</a>
+</div></div>
+<div class="grp"><a class="l2" href="#3-agent-guide">3. Agent guide</a><div class="sub">
 <a class="l3" href="#place-an-order">Place an order</a>
 <a class="l3" href="#see-change-or-delete-an-order">See, change or delete an order</a>
 <a class="l3" href="#collect-a-payment">Collect a payment</a>
@@ -167,14 +161,16 @@ main h2,main h3,main h4{break-after:avoid}
 <a class="l3" href="#check-which-shops-you-have-covered">Check which shops you have covered</a>
 <a class="l3" href="#see-your-collection-reports">See your collection reports</a>
 <a class="l3" href="#see-customers-and-products">See customers and products</a>
-<a class="l2" href="#4-admin-guide">4. Admin guide</a>
+</div></div>
+<div class="grp"><a class="l2" href="#4-admin-guide">4. Admin guide</a><div class="sub">
 <a class="l3" href="#add-or-edit-a-product">Add or edit a product</a>
 <a class="l3" href="#add-or-edit-a-customer">Add or edit a customer</a>
 <a class="l3" href="#see-the-whole-teams-orders">See the whole team's orders</a>
 <a class="l3" href="#add-or-change-an-agent">Add or change an agent</a>
 <a class="l3" href="#import-a-list-from-a-csv-file">Import a list from a CSV file</a>
 <a class="l3" href="#see-reports">See reports</a>
-<a class="l2" href="#5-super-admin-guide">5. Super Admin guide</a>
+</div></div>
+<div class="grp"><a class="l2" href="#5-super-admin-guide">5. Super Admin guide</a><div class="sub">
 <a class="l3" href="#set-up-in-the-right-order">Set up in the right order</a>
 <a class="l3" href="#find-your-organisation-id">Find your Organisation ID</a>
 <a class="l3" href="#add-an-admin-or-an-agent">Add an Admin or an agent</a>
@@ -185,21 +181,24 @@ main h2,main h3,main h4{break-after:avoid}
 <a class="l3" href="#see-your-reports">See your reports</a>
 <a class="l3" href="#bring-back-something-you-deleted">Bring back something you deleted</a>
 <a class="l3" href="#find-old-orders-and-bills">Find old orders and bills</a>
-<a class="l2" href="#6-settings-and-your-account">6. Settings and your account</a>
+</div></div>
+<div class="grp"><a class="l2" href="#6-settings-and-your-account">6. Settings and your account</a><div class="sub">
 <a class="l3" href="#change-your-password">Change your password</a>
 <a class="l3" href="#change-your-name-or-photo">Change your name or photo</a>
 <a class="l3" href="#change-the-language-or-colours">Change the language or colours</a>
 <a class="l3" href="#check-that-your-work-was-sent">Check that your work was sent</a>
 <a class="l3" href="#delete-your-account">Delete your account</a>
 <a class="l3" href="#delete-your-organisations-data">Delete your organisation's data</a>
-<a class="l2" href="#7-problems-and-answers">7. Problems and answers</a>
+</div></div>
+<div class="grp"><a class="l2" href="#7-problems-and-answers">7. Problems and answers</a><div class="sub">
 <a class="l3" href="#signing-in">Signing in</a>
 <a class="l3" href="#joining">Joining</a>
 <a class="l3" href="#orders">Orders</a>
 <a class="l3" href="#payments">Payments</a>
 <a class="l3" href="#sending-data">Sending data</a>
 <a class="l3" href="#contact-support">Contact support</a>
-<a class="l2" href="#8-words-used-in-the-app">8. Words used in the app</a>
+</div></div>
+<div class="grp"><a class="l2" href="#8-words-used-in-the-app">8. Words used in the app</a></div>
   </nav>
   <main>
 <p>This guide shows how to take orders, raise bills and collect payments with <strong>VitaraOne Order Booking</strong> on an Android
@@ -218,7 +217,7 @@ phone. Names in <strong>bold</strong> are written as you see them on the screen.
 </tbody></table></div>
 <div class="callout c-note" role="note">
 <p>The app works without internet. You can take orders and record payments anywhere. If your organisation uses cloud
-sync, the phone sends them when the connection is back.</p>
+sync, the phone sends them when the connection is back, also while the app is closed.</p>
 </div>
 <h2 id="1-getting-started">1. Getting started</h2>
 <h3 id="install-the-app">Install the app</h3>
@@ -228,6 +227,13 @@ sync, the phone sends them when the connection is back.</p>
 </ol>
 <p>The first time, you see the <strong>Activation Required</strong> screen. What you do next depends on how your business uses the app.</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Activation Required screen on a new phone</figcaption></figure></div>
+<h3 id="update-the-app">Update the app</h3>
+<p>If you installed the app from Google Play, your phone usually updates it by itself. When a new version is ready, the app may also tell you:</p>
+<ul>
+<li><strong>Update available:</strong> tap <strong>Update</strong>, then tap <strong>Update</strong> again in Google Play. Tap <strong>Later</strong> to be asked again the next day.</li>
+<li><strong>Update needed:</strong> this version can no longer be used. Tap <strong>Update</strong> to go on.</li>
+</ul>
+<p>Updating keeps your data on the phone. Do not uninstall the app to update it.</p>
 <h3 id="start-a-free-trial">Start a free trial</h3>
 <p>For a business that is new to VitaraOne. You need internet once, to start.</p>
 <ol>
@@ -237,13 +243,16 @@ sync, the phone sends them when the connection is back.</p>
 </ol>
 <p>While the trial runs, the home screen shows how many days are left.</p>
 <div class="callout c-warning" role="note">
-<p>During the free trial, orders, bills and payments are kept on this phone only. Uninstalling the app removes them.</p>
+<p>During the free trial, orders, bills and payments are kept on this phone only. Uninstalling the app removes them.
+Up to 100 customers, 100 products and 100 suppliers are saved in the cloud. Any more are kept on this phone only, and upload
+after you buy a licence.
+CSV import is not available on the trial; it comes with a purchased licence.</p>
 </div>
 <h3 id="activate-with-a-licence-key">Activate with a licence key</h3>
 <ol>
 <li>On <strong>Activation Required</strong>, find <strong>Your Device ID</strong>.</li>
 <li>Tap <strong>Email</strong> or <strong>WhatsApp</strong> to send the Device ID to us. You can also tap <strong>Copy</strong> and paste it into a message.</li>
-<li>We reply with a 16-character key. Type it in the <strong>License Key</strong> field.</li>
+<li>We reply with a 16-character key. Type it in the <strong>Licence Key</strong> field.</li>
 <li>Tap <strong>ACTIVATE APP</strong>.</li>
 </ol>
 <p>You should see <strong>Activated!</strong> and the date the licence is valid until.</p>
@@ -251,19 +260,21 @@ sync, the phone sends them when the connection is back.</p>
 <p>A key works only on the phone it was made for. A new phone needs a new key.</p>
 </div>
 <h3 id="set-up-your-business">Set up your business</h3>
-<p>Do this once, on the Super Admin's phone. The person who does it becomes the Super Admin.</p>
+<p>Do this once, on the Super Admin's phone. The person who does it becomes the Super Admin. You need internet for this.</p>
 <ol>
-<li>Under <strong>What is your business name?</strong>, type the name and tap <strong>Next</strong>.</li>
-<li>Under <strong>Your details</strong>, enter your name, mobile number, a username and a password of at least 6 characters.</li>
-<li>Tap <strong>Start</strong>.</li>
+<li><strong>Create your organisation</strong> (step 1 of 2): type your organisation or business name and tap <strong>Next</strong>.</li>
+<li><strong>Create the Super Admin account</strong> (step 2 of 2): enter your name, mobile number, a username and a password of at least
+6 characters.</li>
+<li>Tap <strong>Finish setup</strong>.</li>
 </ol>
+<p>If you close the app in between, it opens at the step you still have to finish.</p>
 <p>You are signed in and the home screen opens. Next, <a href="#add-an-admin-or-an-agent">add your team</a>.</p>
-<div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Entering the business name</figcaption></figure><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Entering the Super Admin's details</figcaption></figure></div>
+<div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Creating the organisation</figcaption></figure><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Creating the Super Admin account</figcaption></figure></div>
 <h3 id="join-a-business-that-already-uses-the-app">Join a business that already uses the app</h3>
 <p>For an Admin or Agent on a new phone. First ask your Super Admin for three things: the <strong>Organisation ID</strong>, your username
 and your password. You need internet for this.</p>
 <ol>
-<li>On the <strong>What is your business name?</strong> screen, tap <strong>My company already uses VitaraOne</strong>.</li>
+<li>On the <strong>Create your organisation</strong> screen, tap <strong>My company already uses VitaraOne</strong>.</li>
 <li>Type the <strong>Organisation ID</strong> and tap <strong>Find organisation</strong>.</li>
 <li>Check that the business name is right. Under <strong>I am the</strong>, choose <strong>Admin</strong> or <strong>Agent</strong>.</li>
 <li>Enter your username and password, and tap <strong>Join</strong>.</li>
@@ -297,6 +308,7 @@ reset your password.</p>
 </ol>
 <p>Some tools are locked in the demo, such as changing a password or sharing a report.</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>The demo bar with the three roles</figcaption></figure></div>
+<p class="totop"><a href="#top">Back to top</a></p>
 <h2 id="2-finding-your-way-around">2. Finding your way around</h2>
 <h3 id="the-home-screen">The home screen</h3>
 <ul>
@@ -328,10 +340,11 @@ reset your password.</p>
 <tr><td>Approve collections</td><td>No</td><td>No</td><td>✓</td></tr>
 <tr><td>Pay suppliers</td><td>No</td><td>No</td><td>✓ if switched on</td></tr>
 <tr><td>Manage users</td><td>No</td><td>Agents</td><td>Admin and agents</td></tr>
-<tr><td>Approve new phones</td><td>No</td><td>No</td><td>✓ with cloud sync</td></tr>
+<tr><td>Approve new phones</td><td>No</td><td>No</td><td>✓ with sync</td></tr>
 </tbody></table></div>
 <p>Some tiles appear only when your licence includes them. If a tile in this guide is missing on your phone, ask your
 Super Admin or <a href="#contact-support">contact us</a>.</p>
+<p class="totop"><a href="#top">Back to top</a></p>
 <h2 id="3-agent-guide">3. Agent guide</h2>
 <h3 id="place-an-order">Place an order</h3>
 <ol>
@@ -367,7 +380,7 @@ before you change its status back to <strong>Pending</strong> to edit it.</p>
 <ol>
 <li>Tap <strong>My Collections</strong> on the home screen. To collect on a bill that another agent booked, tap <strong>All Collections</strong>.</li>
 <li>Find the bill by customer or bill number and tap it.</li>
-<li>Check <strong>Balance</strong>, then tap <strong>Add Payment</strong>.</li>
+<li>Check <strong>Balance</strong>, then tap the <strong>+</strong> button beside <strong>Payment History</strong>.</li>
 <li>Type the amount you received. It cannot be more than the pending amount.</li>
 <li>To give a discount, turn on <strong>Apply Discount</strong>, choose <strong>%</strong> or <strong>₹</strong> and type the value. The app shows what will
 remain.</li>
@@ -378,24 +391,24 @@ app reminds you.</li>
 </ol>
 <p>The payment appears under <strong>Payment History</strong> and the balance goes down.</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>A bill with its balance and payments</figcaption></figure><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Recording a payment</figcaption></figure></div>
-<p><strong>What happens next.</strong> Your payment shows <strong>Waiting for approval</strong> until the Super Admin checks the cash.</p>
+<p><strong>What happens next.</strong> Your payment shows <strong>Pending</strong> until the Super Admin checks the cash.</p>
 <div class="tscroll"><table>
 <thead><tr><th>You see</th><th>Meaning</th></tr></thead>
 <tbody>
-<tr><td><strong>Waiting for approval</strong></td><td>The payment counts. The Super Admin has not checked it yet</td></tr>
-<tr><td><strong>Settled</strong></td><td>Checked and accepted. It can no longer be changed</td></tr>
+<tr><td><strong>Pending</strong></td><td>The payment counts. The Super Admin has not checked it yet</td></tr>
+<tr><td><strong>Approved</strong></td><td>Checked and accepted. It can no longer be changed</td></tr>
 <tr><td><strong>Rejected</strong></td><td>The payment no longer counts and the balance went back up. The reason is shown. Collect again if needed</td></tr>
 </tbody></table></div>
 <h3 id="correct-a-payment-you-recorded">Correct a payment you recorded</h3>
 <ol>
 <li>Open the bill and find the payment under <strong>Payment History</strong>.</li>
-<li>Tap <strong>Edit</strong>, correct it and tap <strong>Save Changes</strong>. The old payment stays in the list, crossed out, and is not counted.</li>
-<li>If the payment never happened, tap <strong>Delete</strong> instead.</li>
+<li>Tap the pencil icon, correct it and tap <strong>Save Changes</strong>. The old payment stays in the list, crossed out, and is not counted.</li>
+<li>If the payment never happened, tap the bin icon instead.</li>
 </ol>
 <div class="callout c-caution" role="note">
 <p>A deleted payment cannot be restored. If you did receive the money, add a new payment.</p>
 </div>
-<p>You can change only the payments you collected, and only until they are settled.</p>
+<p>You can change only the payments you collected, and only until they are approved.</p>
 <h3 id="follow-payment-reminders">Follow payment reminders</h3>
 <ol>
 <li>Tap the bell at the top of the home screen. The number on it counts your reminders.</li>
@@ -419,6 +432,7 @@ app reminds you.</li>
 <h3 id="see-customers-and-products">See customers and products</h3>
 <p>Tap <strong>Customers</strong> or <strong>Products</strong> on the home screen. You can search and view them. To correct one, ask your Admin or Super
 Admin.</p>
+<p class="totop"><a href="#top">Back to top</a></p>
 <h2 id="4-admin-guide">4. Admin guide</h2>
 <p>An Admin can do everything in the <a href="#3-agent-guide">Agent guide</a>, for the whole organisation. The tasks below are extra.</p>
 <h3 id="add-or-edit-a-product">Add or edit a product</h3>
@@ -426,9 +440,13 @@ Admin.</p>
 <li>Tap the <strong>Inventory</strong> tab.</li>
 <li>Tap <strong>Add</strong>, or the pencil on a product.</li>
 <li>Fill in <strong>Product Name</strong>, <strong>Shortcode</strong> and <strong>Category</strong>. These three are required. For a new category, tap <strong>+ New</strong>.</li>
-<li>Add the company, price and pack sizes if you use them.</li>
+<li>Add the company, the price and MRP if you use them. Unit, pack size and pack names are under
+<strong>Pack &amp; unit details</strong>: tap it to open.</li>
 <li>Tap <strong>Save</strong>.</li>
 </ol>
+<p>The form reads, top to bottom: Product name, Shortcode, Company, Price and MRP, Schemes / Offers, Category,
+Pack &amp; unit details, Status, Product image, and <strong>Created in</strong> (tap it to see where the product was made and which
+systems have it).</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Inventory list</figcaption></figure><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Product form</figcaption></figure></div>
 <div class="callout c-note" role="note">
 <p>The shortcode cannot be changed after you save, so check it first. If a price is greyed out, it is managed in the
@@ -436,6 +454,9 @@ Desktop app.</p>
 </div>
 <p><strong>To add an offer,</strong> save the product, open it again and tap <strong>+ Add offer</strong>. Agents see the offer when they take an
 order.</p>
+<p><strong>To add a picture (Super Admin),</strong> save the product, open it again and tap <strong>Upload image</strong>. Choose a photo, drag the
+edges of the box to crop it to any shape, then tap <strong>Save</strong>. The picture is resized to fit 256 × 256. With sync on, your
+organisation's other phones get it too; the Desktop app does not. Use <strong>Change image</strong> or <strong>Remove image</strong> the same way; <strong>Cancel</strong> keeps the old picture.</p>
 <h3 id="add-or-edit-a-customer">Add or edit a customer</h3>
 <ol>
 <li>On the home screen, tap <strong>Customers</strong>.</li>
@@ -445,6 +466,8 @@ order.</p>
 <li>Fill in the rest if you need it, such as the address or GSTIN, and tap <strong>Save</strong>.</li>
 </ol>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Customer form</figcaption></figure></div>
+<p><strong>To add a picture (Super Admin),</strong> save the customer, open it again and tap <strong>Upload image</strong>, the same way as for a
+product. It is kept <strong>on this phone only</strong>.</p>
 <p>If the app finds two records that look the same, it shows a <strong>possible duplicate group</strong> message. Tap <strong>Review</strong>, choose the
 one to keep, and tap <strong>Merge others</strong>. Their orders and bills move to the one you keep.</p>
 <h3 id="see-the-whole-teams-orders">See the whole team's orders</h3>
@@ -466,10 +489,14 @@ Turn on <strong>Show deactivated</strong> to find and reactivate them.</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Agent list</figcaption></figure></div>
 <h3 id="import-a-list-from-a-csv-file">Import a list from a CSV file</h3>
 <p>Use this to load many records at once from a spreadsheet saved as CSV.</p>
+<div class="callout c-note" role="note">
+<p>CSV import needs a purchased licence. On the free trial the <strong>Import</strong> button is grey.</p>
+</div>
 <ol>
-<li>First turn on <strong>Settings</strong> → <strong>Show Import / Export</strong>. You do this once.</li>
+<li>First turn on <strong>Settings</strong> → <strong>PREFERENCES</strong> → <strong>Show Import / Export</strong>. You do this once.</li>
 <li>Open the list you want, such as <strong>Inventory</strong> or <strong>Customers</strong>, and tap <strong>Import</strong>.</li>
-<li>Read <strong>CSV Format</strong> on the screen. It lists the column names your file needs.</li>
+<li>Read <strong>CSV Format</strong> on the screen. It lists the column names your file needs. To start from a ready file, tap
+<strong>Download a sample file</strong>, or open <a href="https://sathishreddy48.github.io/orderbooking-nest-privacy/sample-csv.html">Sample CSV files</a>.</li>
 <li>Tap <strong>Choose CSV File</strong>, pick the file and check the preview.</li>
 <li>Under <strong>Import Mode</strong>, keep <strong>Merge</strong> to add new records and update existing ones.</li>
 <li>Tap the import button and confirm.</li>
@@ -490,6 +517,7 @@ list.</p>
 <tr><td><strong>Beat Coverage</strong></td><td>Customers with and without an order in the month</td></tr>
 </tbody></table></div>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Collection Report</figcaption></figure></div>
+<p class="totop"><a href="#top">Back to top</a></p>
 <h2 id="5-super-admin-guide">5. Super Admin guide</h2>
 <p>The Super Admin can do everything an <a href="#3-agent-guide">Agent</a> and an <a href="#4-admin-guide">Admin</a> can. The tasks below are only
 for the Super Admin.</p>
@@ -506,9 +534,9 @@ for the Super Admin.</p>
 <p>Your team needs this to join.</p>
 <ol>
 <li>Tap the <strong>Settings</strong> tab.</li>
-<li>Tap <strong>Organization details</strong>. The ID is beside <strong>OrgId</strong>.</li>
+<li>Tap <strong>ORGANISATION</strong>, then <strong>Organisation details</strong>. The ID is beside <strong>Organisation ID</strong>.</li>
 </ol>
-<div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Organization details with the OrgId</figcaption></figure></div>
+<div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Organisation details with the Organisation ID</figcaption></figure></div>
 <h3 id="add-an-admin-or-an-agent">Add an Admin or an agent</h3>
 <ol>
 <li>On the home screen, tap <strong>User Management</strong>.</li>
@@ -521,7 +549,7 @@ cannot be changed.</li>
 can have.</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>User Management</figcaption></figure></div>
 <h3 id="approve-a-new-phone">Approve a new phone</h3>
-<p>With cloud sync, a new phone cannot add, change or send data until you approve it. The number on the <strong>Cloud Management</strong> tile counts
+<p>With sync, a new phone cannot add, change or send data until you approve it. The number on the <strong>Cloud Management</strong> tile counts
 the phones that are waiting.</p>
 <ol>
 <li>On the home screen, tap <strong>Cloud Management</strong>.</li>
@@ -547,37 +575,38 @@ left to collect.</p>
 <h3 id="approve-collections">Approve collections</h3>
 <p>When someone records a customer payment, it waits for you. Count the cash, then decide.</p>
 <ol>
-<li>On the home screen, tap <strong>Collection Approvals</strong>. The number on the tile counts the payments that are waiting.</li>
-<li>Payments are grouped by the person and the day. Compare <strong>Cash to count</strong> with the cash you received.</li>
+<li>On the home screen, tap <strong>Review Collections</strong>. The number on the tile counts the payments that are waiting.</li>
+<li>Payments are grouped by the person and the day. Compare the group's total with the cash you received.</li>
 <li>Choose what to do with each payment:</li>
 </ol>
 <div class="tscroll"><table>
 <thead><tr><th>Tap</th><th>When</th><th>What happens</th></tr></thead>
 <tbody>
-<tr><td><strong>Approve</strong></td><td>The amount is right</td><td>The payment becomes <strong>Settled</strong></td></tr>
-<tr><td><strong>Modify</strong></td><td>The cash is different</td><td>Type the cash received. The corrected amount is settled</td></tr>
-<tr><td><strong>Reject</strong></td><td>No money was received</td><td>Type a reason. The payment stops counting and the balance goes back up</td></tr>
+<tr><td>✓ <strong>Approve</strong></td><td>The amount is right</td><td>The payment becomes <strong>Approved</strong></td></tr>
+<tr><td>✎ <strong>Modify</strong></td><td>The cash is different</td><td>Type the cash received. The corrected amount is approved</td></tr>
+<tr><td>✕ <strong>Reject</strong></td><td>No money was received</td><td>Type a reason. The payment stops counting and the balance goes back up</td></tr>
 </tbody></table></div>
 <p>To accept a whole group at once, tap <strong>Approve all</strong>.</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Payments waiting for approval</figcaption></figure><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Modify the amount</figcaption></figure></div>
-<p><strong>Approved one by mistake?</strong> Choose <strong>Approved</strong> at the top of the page, find the payment and tap <strong>Revert</strong>. It waits for
+<p><strong>Approved one by mistake?</strong> Choose <strong>Approved</strong> at the top of the page, find the payment and tap ↺ <strong>Revert</strong>. It waits for
 your decision again.</p>
 <div class="callout c-caution" role="note">
 <p>A rejected payment cannot be brought back. The money must be recorded again.</p>
 </div>
 <h3 id="pay-your-suppliers">Pay your suppliers</h3>
-<p>In the app, a supplier is called a party. These tiles appear only if your licence includes party payments.</p>
-<p><strong>Add a supplier:</strong> tap <strong>Parties</strong>, then <strong>Add</strong>. Fill in the name and tap <strong>Save</strong>.</p>
+<p>These tiles appear only if your licence includes supplier payments.</p>
+<p><strong>Add a supplier:</strong> tap <strong>Suppliers</strong>, then <strong>Add</strong>. Fill in the name and tap <strong>Save</strong>. To add a picture,
+open the supplier again and tap <strong>Upload image</strong>; it is kept <strong>on this phone only</strong>.</p>
 <p><strong>Add a supplier's bill:</strong></p>
 <ol>
-<li>Tap <strong>Party Payments</strong>, then <strong>Add</strong>.</li>
-<li>Choose the party and type the <strong>Total Amount</strong>. Add the invoice date and the supplier's bill number if you have them.</li>
-<li>Tap <strong>Create Party Bill</strong>.</li>
+<li>Tap <strong>Supplier Payments</strong>, then <strong>Add</strong>.</li>
+<li>Choose the supplier and type the <strong>Total Amount</strong>. Add the invoice date and the supplier's bill number if you have them.</li>
+<li>Tap <strong>Create Supplier Bill</strong>.</li>
 </ol>
-<p><strong>Record a payment:</strong> open the bill, tap <strong>Add Payment</strong>, type the amount and tap <strong>Save Payment</strong>. Use <strong>Payment Details</strong>
+<p><strong>Record a payment:</strong> open the bill, tap the <strong>+</strong> button beside <strong>Payment History</strong>, type the amount and tap <strong>Save Payment</strong>. Use <strong>Payment Details</strong>
 for the cheque number or UPI reference.</p>
-<p><strong>Party Payment Reports</strong> shows what you still owe each supplier.</p>
-<div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Party Payments list</figcaption></figure><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Recording a payment to a supplier</figcaption></figure></div>
+<p><strong>Supplier Payment Reports</strong> shows what you still owe each supplier.</p>
+<div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Supplier Payments list</figcaption></figure><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Recording a payment to a supplier</figcaption></figure></div>
 <h3 id="see-your-reports">See your reports</h3>
 <div class="tscroll"><table>
 <thead><tr><th>Tile</th><th>Shows</th></tr></thead>
@@ -585,7 +614,7 @@ for the cheque number or UPI reference.</p>
 <tr><td><strong>Customer Wise bills</strong></td><td>What each customer still owes</td></tr>
 <tr><td><strong>Date Wise bills</strong></td><td>Payments collected each day</td></tr>
 <tr><td><strong>Settlement Wise</strong></td><td>Bills in a date range, with paid and balance. Appears if your licence includes it</td></tr>
-<tr><td><strong>Party Payment Reports</strong></td><td>What you owe each supplier</td></tr>
+<tr><td><strong>Supplier Payment Reports</strong></td><td>What you owe each supplier</td></tr>
 </tbody></table></div>
 <p>To change the dates, tap the date line at the top of the report, choose <strong>From</strong> and <strong>To</strong> and tap <strong>Apply</strong>.</p>
 <h3 id="bring-back-something-you-deleted">Bring back something you deleted</h3>
@@ -604,16 +633,30 @@ Nothing is lost.</p>
 <li>At the bottom of the home screen, under <strong>Archives</strong>, tap <strong>Orders</strong> or <strong>Bills</strong>.</li>
 <li>Choose the year. Tap <strong>Download CSV</strong> to save the list.</li>
 <li>If an order is not there, tap <strong>Get older orders from the cloud</strong>, choose the dates and tap <strong>Download from cloud</strong>. This
-needs cloud sync and internet.</li>
+needs sync and internet.</li>
 </ol>
-<p>To choose how soon records move, open <strong>Settings</strong> → <strong>Archives</strong> and pick a number of days under <strong>Archive after</strong>.</p>
+<p>To choose how soon records move, open <strong>Settings</strong> → <strong>DATA</strong> → <strong>Archives</strong> and pick a number of days under <strong>Archive after</strong>.</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Archived orders</figcaption></figure></div>
+<p class="totop"><a href="#top">Back to top</a></p>
 <h2 id="6-settings-and-your-account">6. Settings and your account</h2>
-<p>Tap the <strong>Settings</strong> tab to open these.</p>
+<p>Tap the <strong>Settings</strong> tab. The page is a short list of sections. Tap a section name to open it, and tap it again to close it. Everything in an open section shows at once; there is nothing more to open inside it.</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Settings</figcaption></figure></div>
+<div class="tscroll"><table>
+<thead><tr><th>Section</th><th>What is in it</th></tr></thead>
+<tbody>
+<tr><td><strong>SYNC</strong></td><td>Whether this phone syncs, and <strong>Sync now</strong></td></tr>
+<tr><td><strong>PREFERENCES</strong></td><td>Language, theme and what the lists show</td></tr>
+<tr><td><strong>ORGANISATION</strong></td><td>Your organisation's name, code and ID, and the time zone</td></tr>
+<tr><td><strong>DATA</strong></td><td>Recycle Bin and archive periods, and data cleanup</td></tr>
+<tr><td><strong>DESKTOP</strong></td><td><strong>Link desktop app</strong> (Super Admin)</td></tr>
+<tr><td><strong>SECURITY</strong></td><td><strong>Data Encryption Status</strong> (Super Admin): check that your cloud data is encrypted</td></tr>
+<tr><td><strong>ACCOUNT</strong></td><td>Change your password, delete your account</td></tr>
+<tr><td><strong>ABOUT</strong></td><td>Your licence, app version, Device ID and Organisation ID</td></tr>
+</tbody></table></div>
+<p>You see only the sections that apply to you.</p>
 <h3 id="change-your-password">Change your password</h3>
 <ol>
-<li>Tap <strong>Change Password</strong>.</li>
+<li>Tap <strong>ACCOUNT</strong>, then <strong>Change Password</strong>.</li>
 <li>Type your <strong>Current Password</strong>, then the new one twice.</li>
 <li>Tap <strong>Update Password</strong>.</li>
 </ol>
@@ -624,36 +667,41 @@ needs cloud sync and internet.</li>
 <li>Tap <strong>Save Changes</strong>.</li>
 </ol>
 <h3 id="change-the-language-or-colours">Change the language or colours</h3>
+<p>Tap <strong>PREFERENCES</strong>, then:</p>
 <ul>
 <li><strong>Language:</strong> choose English, Telugu, Hindi, Tamil or Gujarati. Some text may still show in English.</li>
 <li><strong>Theme:</strong> choose the colours you like. Both change at once, on this phone only.</li>
 </ul>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Language and theme</figcaption></figure></div>
 <h3 id="check-that-your-work-was-sent">Check that your work was sent</h3>
-<p>If your organisation uses cloud sync:</p>
+<p>If your organisation uses sync:</p>
 <ol>
-<li>In <strong>Settings</strong>, look for the line with the number of records waiting and failed.</li>
-<li>If some are waiting and you have internet, tap <strong>Upload now</strong>.</li>
+<li>In <strong>Settings</strong>, tap <strong>SYNC</strong> and look at <strong>Pending uploads</strong>: the number of records waiting and failed.</li>
+<li>If some are waiting and you have internet, tap <strong>Sync now</strong>.</li>
 </ol>
-<p>An order also shows this on its own page, in the <strong>Cloud</strong> row: <strong>Waiting to upload</strong>, <strong>Uploaded to cloud</strong> or <strong>Upload failed</strong>.</p>
+<p>You do not have to keep the app open. While it is closed, the phone checks about once an hour and sends what is waiting. To see
+changes made on other phones, open the app.</p>
+<p>An order also shows this on its own page, in the <strong>Cloud</strong> row: <strong>Waiting to upload</strong>, <strong>Uploaded to cloud</strong> or <strong>Upload failed</strong>.
+Customer bills and supplier bills show the same <strong>Cloud</strong> row, and a small cloud icon in their lists.</p>
 <div class="callout c-warning" role="note">
 <p>Before you uninstall the app or change phones, make sure nothing is waiting. Work that was not sent is lost with the app.</p>
 </div>
 <h3 id="delete-your-account">Delete your account</h3>
 <p>This removes your own login. Your organisation's orders, bills and customers stay.</p>
 <ol>
-<li>Tap <strong>Delete Account</strong>.</li>
+<li>Tap <strong>ACCOUNT</strong>, then <strong>Delete Account</strong>.</li>
 <li>Type your password and tap <strong>Delete My Account</strong>.</li>
 </ol>
 <h3 id="delete-your-organisations-data">Delete your organisation's data</h3>
 <p>Only the Super Admin can ask for this.</p>
 <ol>
-<li>Tap <strong>Delete My Data</strong>.</li>
+<li>Tap <strong>ACCOUNT</strong>, then <strong>Delete My Data</strong>.</li>
 <li>Enter your password, type <code>DELETE</code> and tap <strong>Request Deletion</strong>.</li>
 </ol>
 <p>You can read exactly what is deleted, and how to ask without the app, on the
 <a href="https://sathishreddy48.github.io/orderbooking-nest-privacy/delete-account.html">account deletion page</a>. What the app
 stores is in the <a href="https://sathishreddy48.github.io/orderbooking-nest-privacy/privacy-policy.html">privacy policy</a>.</p>
+<p class="totop"><a href="#top">Back to top</a></p>
 <h2 id="7-problems-and-answers">7. Problems and answers</h2>
 <h3 id="signing-in">Signing in</h3>
 <div class="tscroll"><table>
@@ -661,8 +709,8 @@ stores is in the <a href="https://sathishreddy48.github.io/orderbooking-nest-pri
 <tbody>
 <tr><td><strong>Login Failed</strong></td><td>Check the username and password. Passwords are case-sensitive. If it still fails, ask your Admin or Super Admin to check that your account is active</td></tr>
 <tr><td><strong>No internet connection</strong></td><td>Your details are not on this phone yet. Connect to the internet and try again</td></tr>
-<tr><td><strong>Invalid License Key</strong></td><td>Check each character. The key must be the one made for this phone's Device ID</td></tr>
-<tr><td><strong>License Expired</strong></td><td>Send us your Device ID from the same screen. We reply with a new key</td></tr>
+<tr><td><strong>Invalid Licence Key</strong></td><td>Check each character. The key must be the one made for this phone's Device ID</td></tr>
+<tr><td><strong>Licence Expired</strong></td><td>Send us your Device ID from the same screen. We reply with a new key</td></tr>
 <tr><td><strong>Free trial ended</strong></td><td>You can still view and export your data. To add or change anything, tap <strong>Enter key</strong> and type a licence key</td></tr>
 </tbody></table></div>
 <h3 id="joining">Joining</h3>
@@ -688,7 +736,7 @@ stores is in the <a href="https://sathishreddy48.github.io/orderbooking-nest-pri
 <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
 <tbody>
 <tr><td><strong>Amount + Discount Exceeds Balance</strong></td><td>The amount and the discount together are more than the customer owes. Lower one of them</td></tr>
-<tr><td>You cannot edit a payment</td><td>It is settled, or someone else collected it. Ask your Super Admin</td></tr>
+<tr><td>You cannot edit a payment</td><td>It is approved, or someone else collected it. Ask your Super Admin</td></tr>
 <tr><td><strong>Over-payment – review</strong></td><td>Two people collected on the same bill. Ask your Super Admin to check both payments</td></tr>
 <tr><td>A bill disappeared</td><td>Fully paid bills move to <strong>Archives</strong> in time. A bill made in the Desktop app shows only while the desktop allows it</td></tr>
 </tbody></table></div>
@@ -696,8 +744,9 @@ stores is in the <a href="https://sathishreddy48.github.io/orderbooking-nest-pri
 <div class="tscroll"><table>
 <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
 <tbody>
-<tr><td>Records stay waiting</td><td>Check the internet, open the app and tap <strong>Upload now</strong> in <strong>Settings</strong></td></tr>
-<tr><td>Records failed</td><td>Read the reason under the count in <strong>Settings</strong>. If it stays, <a href="#contact-support">contact us</a></td></tr>
+<tr><td>Records stay waiting</td><td>Check the internet, open the app and tap <strong>Sync now</strong> in <strong>Settings</strong> → <strong>SYNC</strong></td></tr>
+<tr><td>Records are not sent while the app is closed</td><td>Android chooses the time. In the phone's battery settings, allow background use for the app. Do not use <strong>Force stop</strong>. Opening the app always sends them</td></tr>
+<tr><td>Records failed</td><td>Read the reason under the count in <strong>Settings</strong> → <strong>SYNC</strong>. If it stays, <a href="#contact-support">contact us</a></td></tr>
 <tr><td>Another phone does not show your change</td><td>Open the app on both phones with internet and wait a minute</td></tr>
 </tbody></table></div>
 <h3 id="contact-support">Contact support</h3>
@@ -706,31 +755,33 @@ stores is in the <a href="https://sathishreddy48.github.io/orderbooking-nest-pri
 <li>By email: <a href="mailto:contact@nestlogistics.in">contact@nestlogistics.in</a></li>
 </ul>
 <p>Tell us your organisation's name, what you were doing and the exact message. A screenshot helps. Never send your password.</p>
+<p class="totop"><a href="#top">Back to top</a></p>
 <h2 id="8-words-used-in-the-app">8. Words used in the app</h2>
 <div class="tscroll"><table>
 <thead><tr><th>Word</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td>Activation</td><td>Unlocking the app on a phone with a licence key or a free trial</td></tr>
 <tr><td>Agent</td><td>A person who takes orders and collects payments</td></tr>
+<tr><td>Approved</td><td>A payment the Super Admin has checked and accepted</td></tr>
 <tr><td>Archives</td><td>Where old orders and paid bills are kept</td></tr>
 <tr><td>Balance</td><td>What is left to pay on a bill</td></tr>
 <tr><td>Beat</td><td>A group of customers visited together, such as an area or a route</td></tr>
-<tr><td>Cloud sync</td><td>Sharing data between your organisation's phones over the internet</td></tr>
 <tr><td>Collection</td><td>A payment received from a customer</td></tr>
 <tr><td>Covered</td><td>A customer who has an order in the chosen month</td></tr>
 <tr><td>CSV file</td><td>A simple table file that any spreadsheet app can save</td></tr>
 <tr><td>Device ID</td><td>The code that identifies your phone. A licence key is made for it</td></tr>
 <tr><td>Organisation ID</td><td>The code your team uses to join your business in the app</td></tr>
-<tr><td>Party</td><td>A supplier you buy from</td></tr>
 <tr><td>Recycle Bin</td><td>Where deleted records wait for 30 days</td></tr>
-<tr><td>Settled</td><td>A payment the Super Admin has checked and accepted</td></tr>
 <tr><td>Shortcode</td><td>A short code that identifies a product</td></tr>
+<tr><td>Supplier</td><td>A business you buy from</td></tr>
+<tr><td>Sync</td><td>Sharing data between your organisation's phones over the internet</td></tr>
 </tbody></table></div>
+<p class="totop"><a href="#top">Back to top</a></p>
   </main>
 </div></div>
 
 <footer class="site"><div class="wrap">
-  <p><a href="index.html">Home</a> &middot; <a href="about.html">About the app</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="delete-account.html">Delete account</a> &middot; <a href="terms.html">Terms of service</a> &middot; <a href="data-safety.html">Data safety</a></p>
+  <p><a href="index.html">Home</a> &middot; <a href="about.html">About the app</a> &middot; <a href="sample-csv.html">Sample CSV files</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="delete-account.html">Delete account</a> &middot; <a href="terms.html">Terms of service</a> &middot; <a href="data-safety.html">Data safety</a></p>
   <p>&copy; 2026 NEST Logistics. All rights reserved.</p>
 </div></footer>
 

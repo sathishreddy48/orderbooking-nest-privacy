@@ -1,0 +1,6 @@
+name,phone,address,beat,notes,emailId,proprietorName,tinNumber,businessDetails,isShop
+Sample Ravi Stores,9000000001,"12, MG Road",North,Cash only,ravi@example.com,Ravi Kumar,29AAAAA0000A1Z5,Wholesale grocery,Yes
+Sample Lakshmi Shop,9000000002,"4, Main Street",North,,lakshmi@example.com,Lakshmi Devi,29AAAAA0001A1Z5,Retail grocery,Yes
+Sample Sai Kirana,9000000003,"88, Station Road",South,Call before delivery,sai@example.com,Sai Prasad,29AAAAA0002A1Z5,Retail grocery,Yes
+Sample City Mart,9000000004,"1, Market Lane",South,,citymart@example.com,Farah Khan,29AAAAA0003A1Z5,Supermarket,Yes
+Sample Anil Kumar,9000000005,"7, Lake View",East,,anil@example.com,,,,No

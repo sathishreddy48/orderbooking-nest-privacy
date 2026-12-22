@@ -6,19 +6,39 @@
 <title>Privacy Policy — VitaraOne Order Booking</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<main>
+<body id="top">
 
 <header>
   <h1>Privacy Policy — VitaraOne Order Booking</h1>
-  <p class="meta">Last updated: 17 December 2026 &middot; Developer: NEST Logistics</p>
+  <p class="meta">Last updated: 21 December 2026 &middot; Developer: NEST Logistics</p>
 </header>
 
-<h2>Overview</h2>
+<div class="layout">
+<nav class="rail" aria-label="Sections">
+  <a href="#overview">Overview</a>
+  <a href="#information-stored-on-your-device">Information stored on your device</a>
+  <a href="#demo-mode">Demo mode</a>
+  <a href="#demo-registration">Demo registration</a>
+  <a href="#information-sent-to-our-servers">Information sent to our servers</a>
+  <a href="#device-identifier">Device identifier</a>
+  <a href="#analytics-and-tracking">Analytics and tracking</a>
+  <a href="#data-transfer-between-your-devices">Data transfer between your devices</a>
+  <a href="#permissions">Permissions</a>
+  <a href="#data-retention-and-deletion">Data retention and deletion</a>
+  <a href="#childrens-privacy">Children's privacy</a>
+  <a href="#changes-to-this-policy">Changes to this policy</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+<h2 id="overview">Overview</h2>
 <p>VitaraOne Order Booking is an offline-first mobile application for field sales order booking. Your business records — orders, customers, products, bills and payments — are stored on your device. They are not uploaded to our servers, except orders, customers, products, bills, collections, parties and party payments when your organisation switches on Cloud order sync (see below).</p>
 <p>The app is not, however, fully offline. It uses a cloud backend (Supabase) for licence activation, organisation setup, feature configuration, and sign-in records. The sections below set out exactly what is stored on the device and what is sent to our servers.</p>
 
-<h2>Information stored on your device</h2>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="information-stored-on-your-device">Information stored on your device</h2>
 <ul>
   <li><strong>Customer information</strong> — names, phone numbers, addresses and area details you enter</li>
   <li><strong>User accounts</strong> — usernames and passwords for the logins created within your organisation. Passwords are salted and hashed; plaintext passwords are never stored on the device</li>
@@ -28,14 +48,17 @@
   <li><strong>Bills and collections</strong> — bill numbers, amounts, payment records, discounts and signatures</li>
   <li><strong>Party payments</strong> — supplier invoices, payment amounts and payment details</li>
   <li><strong>Profile photo</strong> — if you set one, it is stored in the local database and is never uploaded</li>
+  <li><strong>Product, customer and party images</strong> — if a Super Admin adds a picture to a product, customer or party, it is resized and stored in the app&#39;s own storage on that phone. Customer and party pictures are never uploaded. A product picture is uploaded only when your organisation has Cloud order sync switched on (see <em>Products</em> below)</li>
   <li><strong>Device identifier</strong> — used for licence validation and device pairing (see below)</li>
-  <li><strong>Diagnostic logs</strong> — recent warnings and errors, kept on the device only</li>
+  <li><strong>Diagnostic logs</strong> — recent warnings and errors, kept on the device. The only error details sent to us are the <em>Setup records</em> described below</li>
 </ul>
 <div class="note warn">
   <p style="margin:0"><strong>The local database is not encrypted at rest.</strong> Anyone with access to an unlocked device, or to a backup taken from it, could read it. Backups you create through the app are encrypted.</p>
 </div>
 
-<h2>Demo mode</h2>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="demo-mode">Demo mode</h2>
 <p>The app includes a demonstration mode you can start from the activation screen without a licence key.</p>
 <ul>
   <li>It runs entirely <strong>on your device</strong>, in a <strong>separate temporary database</strong> kept apart from any real data already on the device.</li>
@@ -46,34 +69,40 @@
 </ul>
 <p>Apart from the registration details described below and the demo activity record, demo mode collects no personal data.</p>
 
-<h2>Demo registration</h2>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="demo-registration">Demo registration</h2>
 <p>The first time you start the demonstration on a device, we ask for your <strong>email address, first name and last name</strong>, and for your agreement to the demonstration terms and to receiving product news and offers. You give these once; on later demonstrations on the same device we read them back from the device and do not ask again.</p>
 <ul>
   <li><strong>Where they are stored.</strong> On the device, and — if the device is online at that moment — in a <code>demo_registrations</code> record on our server, keyed to the device identifier described below. One record per device.</li>
   <li><strong>What we use them for.</strong> To see who has evaluated the app and to contact you about it, including product news and offers. <strong>We do not sell them and we do not share them with advertisers or data brokers.</strong></li>
   <li><strong>Agreement is required.</strong> Accepting the demonstration terms and the promotional contact is a single, required consent: the demonstration cannot be started without it, and you are told so on the form before you provide anything.</li>
   <li><strong>How to have them deleted.</strong> While a demonstration is running, open <strong>Settings &rarr; Account &rarr; Delete Account</strong>. This ends the demonstration and removes the details from the device and from our server, and tells you if the server copy could not be reached. The <a href="delete-account.html">deletion form</a> is the other route, and it works at any time.</li>
+  <li><strong>Our daily report.</strong> An email the app's operator receives through Google's Gmail. It lists the email address of each person who opened the demonstration that day, with when and how they used it (the demo activity record described below, without the device identifier). It never includes your name. Deleting your details removes them from the device and from our server; a report already sent stays in our mailbox until you ask us to remove it, by email.</li>
   <li><strong>What is still true.</strong> The demonstration creates no user account, runs in a separate temporary database that is deleted when it ends, and sends no business data anywhere.</li>
 </ul>
 
-<h2>Information sent to our servers</h2>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="information-sent-to-our-servers">Information sent to our servers</h2>
 <p>The following is transmitted to our cloud backend over an encrypted (HTTPS) connection:</p>
 <table>
   <tr><th>Data</th><th>Purpose</th></tr>
   <tr><td>Organisation contact details — owner's name, contact number, email address, postal address</td><td>Organisation setup and support</td></tr>
   <tr><td>Your details at business setup — when you set up your business in the app, the name, mobile number and username you enter are sent to our server with the business name, and the password in salted and hashed form — never the password itself. This happens whether or not Cloud order sync is on. We may call the mobile number about your setup or your free trial. It is kept with your organisation's records and deleted with them.</td><td>Organisation setup and support</td></tr>
+  <tr><td>Setup records — each time someone taps Start free trial or opens the screens that create an organisation in the app, we record how far it got and whether it worked, even when it is not finished, so that we can find and fix setup problems: the device identifier, manufacturer and model, Android version, app version, the time and how long it took, the setup screens and steps reached, which field was not accepted (never what was typed in it), the identifier of the new organisation, and, when it failed, the step, an error code and a short technical error message. The app removes what you typed from that message before sending it; names, mobile numbers, usernames and passwords are never part of this record. If the device is offline, the record is kept on the device and sent later. It is deleted from our server after 90 days.</td><td>Finding and fixing setup problems</td></tr>
   <tr><td>Sign-in records — user ID, username, full name, role, organisation ID, sign-in count, sign-in method, time of first and most recent sign-in, time of last sign-out; and the time the app was last opened, with the identifier and the app, database, backup and licence versions of the device it was opened on</td><td>Support and licence compliance</td></tr>
   <tr><td>Usage records — the date and time a user last changed data on any of their devices (an order, bill, payment, customer, party, product or user account). A single timestamp, sent roughly once a day; not which records were changed, searched for or viewed</td><td>Support and licence compliance</td></tr>
   <tr><td>Licence records — device identifier, organisation ID, activation date, expiry date, status; for a free trial, also the trial start date and its length in days</td><td>Licence activation and validation</td></tr>
   <tr><td>Mobile number for a free trial — before a new free trial starts, or when you choose Verify mobile number in Settings, the mobile number you enter is verified with a one-time code sent by SMS. The code is sent by Google Firebase Authentication, which receives the number only to send and check that code. Our server keeps the verified number with the device identifier (and, for a new trial, with the trial licence, so that each number receives one free trial) and so that we can contact you about your trial; you can ask for it to be deleted as described under Data Retention And Deletion. To limit abuse, each verification attempt is also counted against the device identifier and a hashed (not readable) form of the network address it came from; those counts are deleted after two days.</td><td>One free trial per number, and contacting you about your trial</td></tr>
   <tr><td>Organisation metadata — name, code, plan, status</td><td>Organisation configuration</td></tr>
   <tr><td>Feature configuration</td><td>Enabling optional features for your organisation</td></tr>
-  <tr><td>Product Owner credentials — username and password of the centrally managed Product Owner account</td><td>Sign-in verification</td></tr>
+  <tr><td>Product Owner credentials — username and password of the centrally managed Product Owner account; and, for each of its sign-ins, the username, the date and time, and the identifier, brand and model of the device used</td><td>Sign-in verification and security</td></tr>
   <tr><td>Demo registrations — email address, first name, last name, your agreement to the demonstration terms and promotional contact, and the device identifier. Recorded when you first start the demonstration on a device</td><td>Knowing who has evaluated the app, and contacting you about it</td></tr>
   <tr><td>Demo activity records — the device identifier, when you last started the demonstration on that device, how many times you have started it there, whether it was opened from the View Demo button or the test licence key, and the app version; and, when a demonstration ends, how long it ran, how it ended (you exited, it ran out, or you signed out) and which demonstration role was last on screen. One record per device, and not what you did inside the demonstration. It is removed together with your demo registration by <strong>Settings &rarr; Account &rarr; Delete Account</strong> during a demonstration, or through the deletion form</td><td>Seeing how the demonstration is used</td></tr>
-  <tr><td>Orders (Cloud order sync) — only when your organisation has it switched on (off by default): order number, date, status, total, remarks, the customer name and phone number recorded on the order, the agent name, and each line (product name, price, quantity, scheme). Stored separated by organisation and readable only by your organisation's own devices and a desktop application an administrator of your organisation has linked. Kept for 90 days after the order date</td><td>Showing your organisation's orders on its other devices and its linked desktop application</td></tr>
+  <tr><td>Orders (Cloud order sync) — only when your organisation has it switched on (off by default): order number, date, status, total, remarks, the customer name and phone number recorded on the order, the agent name, and each line (product name, price, quantity, scheme). Stored separated by organisation and readable only by your organisation's own devices and a desktop application an administrator of your organisation has linked. Records waiting on the phone are also sent, and your organisation's changes received, while the app is closed. Kept while your organisation uses the app, whatever their age, and deleted only with your organisation's data (see <em>Data retention and deletion</em>)</td><td>Showing your organisation's orders on its other devices and its linked desktop application</td></tr>
   <tr><td>Customers (Cloud order sync) — under the same switch: each customer's name, phone number, address, area, notes, shop flag, email address, proprietor name, tax identification number and business details, the identifiers the customer has in this app, the desktop application and an external system such as GT, and when each last synchronised it. Stored separated by organisation and readable only by your organisation's own devices and its linked desktop application. Kept while your organisation uses Cloud order sync (an archived customer stays archived) and deleted with the organisation's other cloud records when the organisation is deleted</td><td>One shared customer list for your organisation's devices and its linked desktop application, so a customer file is imported once instead of on every device</td></tr>
-  <tr><td>Products (Cloud order sync) — under the same switch: each product's name, category, company, price, scheme and product code, the identifiers the product has in this app, the desktop application and an external system such as GT, and when each last synchronised it. Stock quantities are not uploaded. Stored, protected, kept and deleted exactly like customers</td><td>One shared product list for your organisation's devices and its linked desktop application</td></tr>
+  <tr><td>Products (Cloud order sync) — under the same switch: each product's name, category, company, price, scheme and product code, the identifiers the product has in this app, the desktop application and an external system such as GT, and when each last synchronised it. A picture your Super Admin adds to a product is uploaded too, resized to 256 × 256, into private file storage that only your organisation's own devices can read; a replaced or removed picture is deleted from it. Stock quantities are not uploaded. Stored, protected, kept and deleted exactly like customers</td><td>One shared product list for your organisation's devices and its linked desktop application</td></tr>
   <tr><td>Bills and collections (Cloud order sync) — under the same switch: each bill's number, the bill number in your other system, date, customer name, amount due, amounts paid and discounted, status, remarks, the agent name, the linked order number and the next scheduled collection date; and each payment's amount, discount, payment date, receipt number, remarks and the name of the user who collected it. Collection signatures are not uploaded. Stored, protected, kept and deleted exactly like customers</td><td>Showing a collection taken on one device on your organisation's other devices, and the day's collections to its administrators</td></tr>
   <tr><td>Who changed bills and collections (Cloud order sync) — under the same switch, each bill and each payment also carries the name of the user who created it and of the user who last changed it (for example edited or deleted a payment), and whether that was done on a phone or on the desktop application. An edited payment is kept, marked as replaced, alongside its correction. So that changes made on the desktop can be named, the display names and roles of your organisation&#39;s desktop users are uploaded by the desktop and shared with your organisation&#39;s devices — never their PINs or any other sign-in detail. It is stored, protected, kept and deleted exactly like customers above.</td><td>Showing who recorded, edited or deleted a bill or a collection, on a phone or the desktop</td></tr>
   <tr><td>Parties and party payments (Cloud order sync) — under the same switch: your organisation's parties (suppliers and distributors), the bills you receive from them and the payments you make against those bills are uploaded, so that they appear on your organisation's other devices. They travel only to and from the devices of your organisation's Super Admin, and parties also to and from its Admins — never to an agent's device: each party's name, mobile number, address, area, remarks, email, proprietor name, tax identification number and business details, and the identifiers the party has in this app, the desktop application and an external system such as GT; each party bill's number, the bill number in your other system, invoice date, party name, total, amounts paid and discounted, status and remarks; and each payment's amount, discount, payment date, payment details, receipt number and remarks. Stored, protected, kept and deleted exactly like customers</td><td>Showing your organisation's supplier ledger on its Super Admin's and Admins' devices</td></tr>
@@ -87,7 +116,9 @@
 <p>We use this data to activate and validate licences, to configure your organisation, and to see when and where the app is being used for support and licence-compliance purposes. We do not sell it, and we do not share it with advertisers or data brokers. None of it is transmitted while the app is in demo mode, <strong>except the demo registration described above</strong>, which is sent before the demonstration starts.</p>
 <p>A plain-English summary of the same data, mapped to the categories Google Play uses, is on our <a href="data-safety.html">data safety page</a>.</p>
 
-<h2>Device identifier</h2>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="device-identifier">Device identifier</h2>
 <p>The app reads a device identifier to bind your licence to a specific device:</p>
 <ul>
   <li>On Android this is the system-provided Android ID (<code>Settings.Secure.ANDROID_ID</code>). <strong>It persists across app reinstalls and is reset only by a factory reset.</strong></li>
@@ -96,11 +127,15 @@
 </ul>
 <p>This identifier is sent to our servers as part of the licence and sign-in records described above, where it is associated with your username and organisation. It is used for licence enforcement, device pairing and support — not for advertising, cross-app tracking or profiling. The app contains no advertising identifier and no advertising SDKs.</p>
 
-<h2>Analytics and tracking</h2>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="analytics-and-tracking">Analytics and tracking</h2>
 <p>The app contains <strong>no third-party analytics, advertising or crash-reporting SDKs</strong>. No data is shared with any analytics provider.</p>
 <p>We do keep the first-party sign-in and usage records described above, which tell us which devices and users are active in each organisation, and when each was last used. If you consider that to be usage tracking, it is — we describe it here rather than claiming the app collects nothing.</p>
 
-<h2>Data transfer between your devices</h2>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="data-transfer-between-your-devices">Data transfer between your devices</h2>
 <ul>
   <li><strong>QR codes</strong> — used for onboarding administrators and agents, and for sharing credentials during device pairing. Requires physical proximity.</li>
   <li><strong>Wi-Fi sync (desktop companion)</strong> — when you switch it on, the app runs a small server on your local network so a paired desktop application can read your organisation's orders, bills, party bills, customers, parties and products.</li>
@@ -110,49 +145,63 @@
 </div>
 <p>Exported reports, bills and CSV files can be shared through your device's own sharing features (email, messaging apps, and so on) at your discretion. Once shared, they are outside our control.</p>
 
-<h2>Permissions</h2>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="permissions">Permissions</h2>
 <ul>
   <li><strong>Camera</strong> — scanning QR codes for inventory, device onboarding and agent pairing. Accessed only when you open the scanner.</li>
-  <li><strong>Photos</strong> — selecting a profile picture. The image is stored locally and never uploaded.</li>
+  <li><strong>Photos</strong> — selecting a profile picture, or a picture for a product, customer or party. The image is stored locally; only a product picture is uploaded, and only with Cloud order sync switched on.</li>
   <li><strong>Storage / files</strong> — exporting reports, importing CSV files, and creating or restoring encrypted backups.</li>
   <li><strong>Local network (Wi-Fi multicast)</strong> — discovering the desktop companion app for Wi-Fi sync.</li>
   <li><strong>Internet</strong> — licence validation, organisation sync and feature configuration.</li>
 </ul>
 <p>The app does <strong>not</strong> request location, contacts, microphone, SMS or call-log access.</p>
 
-<h2>Data retention and deletion</h2>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="data-retention-and-deletion">Data retention and deletion</h2>
 <p>On the device:</p>
 <ul>
-  <li>A record you delete goes to the Recycle Bin, where it can be restored for 30 days; after that it moves to an archive database on the same device. Orders, whatever their status, and fully paid bills move there too once they are older than the period chosen in Settings (90, 150 or 180 days; 180 by default). Nothing is permanently deleted automatically, the archive is never uploaded, and it is erased with the rest of the app&rsquo;s data when your organisation&rsquo;s data is deleted in the app or the app is uninstalled</li>
+  <li>A record you delete goes to the Recycle Bin, where it can be restored for 30 days; after that it moves to an archive database on the same device. Orders, whatever their status, and fully paid bills move there too once they are older than the period chosen in Settings (90, 150 or 180 days; 180 by default). Nothing is permanently deleted automatically, the archive is never uploaded, and it is erased with the rest of the app&rsquo;s data when the app is uninstalled</li>
   <li>Customer records with no associated orders are removed during startup cleanup</li>
-  <li>Uninstalling the app removes all locally stored data</li>
+  <li>Uninstalling the app removes all locally stored data. It deletes nothing from our servers: sign in again after a reinstall and your organisation's data comes back</li>
 </ul>
 <p>Deleting your account and data:</p>
 <ul>
-  <li><strong>In the app, immediately</strong> — Settings &rarr; Account &rarr; Delete Account</li>
-  <li><strong>In the app, by asking us</strong> — Settings &rarr; Account &rarr; Delete My Data. This sends us a request rather than deleting anything at that moment; the app keeps working normally until we action it. Available to Admins and Super Admins, and it covers the whole organisation's data</li>
+  <li><strong>In the app, immediately</strong> — Settings &rarr; Account &rarr; Delete Account. You can delete your own login. Your organisation and its data are not affected.</li>
+  <li><strong>In the app, by asking us</strong> — Settings &rarr; Account &rarr; Delete My Data. This sends us a request rather than deleting anything at that moment; the app keeps working normally until we action it. Available to the Super Admin only, who confirms it with their password; it covers the whole organisation's data. This is the only way the organisation's data on our servers is deleted: uninstalling the app, deleting a login or the age of a record never removes it.</li>
   <li><strong>On the web</strong> — <a href="delete-account.html">submit a deletion request</a> without using the app</li>
 </ul>
 <p><strong>While a request is outstanding.</strong> A <strong>Delete My Data</strong> request is recorded, not acted on the moment you send it, and nothing of yours is removed until we action it. In the meantime the app keeps working normally, you can sign out at any time, and you can remove the copy held on this device by uninstalling the app — Android deletes its private storage along with it. There is no in-app button that wipes the local database.</p>
 
 <p><strong>Delete My Data</strong> requests are actioned within 7 days. Requests submitted through the web form are actioned within 30 days. We keep the deletion request record itself after the deletion, as proof of what was asked for and when it was done; it contains the identifiers listed in the table above and none of your business data. We may also retain a minimal record of a licence transaction where we are required to do so for legal or accounting purposes; that record contains the organisation and licence identifiers, not your business data.</p>
 
-<h2>Children's privacy</h2>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="childrens-privacy">Children's privacy</h2>
 <p>This app is intended for business use by field sales teams and is not directed at children under 13. We do not knowingly collect information from children.</p>
 
-<h2>Changes to this policy</h2>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="changes-to-this-policy">Changes to this policy</h2>
 <p>Changes will be published on this page and reflected in future app updates. The "last updated" date at the top of this page records the most recent revision.</p>
 
-<h2>Contact</h2>
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="contact">Contact</h2>
 <p>Questions or concerns about this privacy policy, or requests relating to your data:<br>
 <strong>NEST Logistics</strong><br>
 <a href="mailto:contact@nestlogistics.in">contact@nestlogistics.in</a></p>
 
+<p class="totop"><a href="#top">Back to top</a></p>
+
+</main>
+</div>
+
 <footer>
-  <p><a href="index.html">Home</a> &middot; <a href="about.html">About the app</a> &middot; <a href="delete-account.html">Delete account</a> &middot; <a href="terms.html">Terms of service</a> &middot; <a href="data-safety.html">Data safety</a></p>
+  <p><a href="index.html">Home</a> &middot; <a href="about.html">About the app</a> &middot; <a href="user-guide.html">User guide</a> &middot; <a href="sample-csv.html">Sample CSV files</a> &middot; <a href="delete-account.html">Delete account</a> &middot; <a href="terms.html">Terms of service</a> &middot; <a href="data-safety.html">Data safety</a></p>
   <p>&copy; 2026 NEST Logistics. All rights reserved.</p>
 </footer>
 
-</main>
 </body>
 </html>

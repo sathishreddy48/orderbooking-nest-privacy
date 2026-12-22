@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample CSV Files — VitaraOne Order Booking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<header>
+  <h1>Sample CSV files</h1>
+  <p class="meta">VitaraOne Order Booking &middot; Powered by NEST Logistics &middot; Last updated 21 December 2026</p>
+</header>
+
+<div class="layout">
+<nav class="rail" aria-label="Sections">
+  <a href="#download">Download</a>
+  <a href="#how-to-use-them">How to use them</a>
+  <a href="#before-you-import">Before you import</a>
+</nav>
+
+<main>
+
+<p>One ready file for each list you can import, with 5 made-up records in each. Use them to see the format, or replace the rows with your own. CSV import needs a purchased licence; it is not available on the free trial.</p>
+
+<h2 id="download">Download</h2>
+<table>
+  <tr><th>File</th><th>Import it in</th><th>Columns</th><th>Required</th></tr>
+  <tr><td><a href="samples/products.csv" download>products.csv</a></td><td>Inventory</td><td>name, shortcode, company, quantity, price, category, scheme</td><td>name</td></tr>
+  <tr><td><a href="samples/customers.csv" download>customers.csv</a></td><td>Customers</td><td>name, phone, address, beat, notes, emailId, proprietorName, tinNumber, businessDetails, isShop</td><td>name</td></tr>
+  <tr><td><a href="samples/suppliers.csv" download>suppliers.csv</a></td><td>Suppliers</td><td>Supplier Name, mobileNo, emailId, area, proprietorName, tinNumber, businessDetails, address, remarks</td><td>Supplier Name</td></tr>
+  <tr><td><a href="samples/customer-bills.csv" download>customer-bills.csv</a></td><td>Collections</td><td>Bill No, Bill Date, Customer Name, Due Amount</td><td>Customer Name</td></tr>
+  <tr><td><a href="samples/supplier-bills.csv" download>supplier-bills.csv</a></td><td>Supplier Payments</td><td>Supplier Name, Bill No, Invoice Date, Total Amount, Remarks</td><td>Supplier Name and Bill No</td></tr>
+</table>
+<p>If a file opens as text in your browser, press and hold its link and choose <strong>Download link</strong>.</p>
+
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="how-to-use-them">How to use them</h2>
+<ol>
+  <li>In the app, turn on <strong>Settings</strong> &rarr; <strong>PREFERENCES</strong> &rarr; <strong>Show Import / Export</strong>.</li>
+  <li>Open the list and tap <strong>Import</strong>.</li>
+  <li>Tap <strong>Choose CSV File</strong>, pick the file and check the preview.</li>
+  <li>Keep <strong>Merge</strong> selected, then import.</li>
+</ol>
+<p>Import <strong>customers before customer bills</strong>, and <strong>suppliers before supplier bills</strong>: the bills name the customers and suppliers in the other files.</p>
+<p>The column names in the first row must stay. The order of the columns does not matter. Write dates as <strong>YYYY-MM-DD</strong>.</p>
+
+<p class="totop"><a href="#top">Back to top</a></p>
+
+<h2 id="before-you-import">Before you import</h2>
+<div class="note warn">
+  <p><strong>Replace deletes the existing list first.</strong> Choose it only when your file holds the complete list.</p>
+</div>
+<p>The sample rows become real records in your organisation. Each one has &ldquo;Sample&rdquo; or &ldquo;SAMPLE&rdquo; in it, so you can find and delete them after trying. The names, phone numbers and tax numbers are made up; do not call the numbers.</p>
+
+<p class="totop"><a href="#top">Back to top</a></p>
+
+</main>
+</div>
+
+<footer>
+  <p><a href="index.html">Home</a> &middot; <a href="about.html">About the app</a> &middot; <a href="user-guide.html">User guide</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; <a href="delete-account.html">Delete account</a> &middot; <a href="terms.html">Terms of service</a> &middot; <a href="data-safety.html">Data safety</a></p>
+  <p>&copy; 2026 NEST Logistics. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

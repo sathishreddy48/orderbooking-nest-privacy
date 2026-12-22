@@ -1,0 +1,6 @@
+Supplier Name,mobileNo,emailId,area,proprietorName,tinNumber,businessDetails,address,remarks
+Sample ABC Distributors,9000000011,abc@example.com,North,Asha Rao,29BBBBB0000B1Z5,Grocery distributor,"10, Industrial Area",Monthly supply
+Sample Venkat Traders,9000000012,venkat@example.com,North,Venkat Reddy,29BBBBB0001B1Z5,Oil and grains,"22, Mill Road",
+Sample Demo Naturals,9000000013,naturals@example.com,South,Meena Iyer,29BBBBB0002B1Z5,Honey and spices,"5, Hill Road",Delivers on Monday
+Sample Demo Care,9000000014,care@example.com,East,John Mathew,29BBBBB0003B1Z5,Soaps and cleaners,"31, Ring Road",
+Sample Metro Agencies,9000000015,metro@example.com,West,Kiran Shah,29BBBBB0004B1Z5,General goods,"9, Transport Nagar",30 days credit
