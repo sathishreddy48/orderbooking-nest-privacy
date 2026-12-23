@@ -9,16 +9,22 @@ to be publicly reachable over https; the rest round out the site.
 | `delete-account.html` | App content → **Data deletion** |
 | `index.html` | Store listing → **Contact website** |
 | `about.html` | — (what the app does today vs what is only planned) |
+| `user-guide.html` + `images/user-guide/` | — (**generated** from `docs/06_userGuide/userGuide.md` by `npm run docs:html -- userGuide`; never edit here) |
+| `sample-csv.html` + `samples/` | — (one sample CSV per import list, 5 made-up records each; linked from the app's import screens, `SAMPLE_CSV_URL`. `__tests__/sampleCsvFiles.test.js` runs each file through the real importer) |
 | `terms.html` | — (linked from the site; not required by Play) |
 | `data-safety.html` | — (public mirror of the **Data safety** form answers) |
 
-All are plain static HTML with one shared stylesheet. No JavaScript, no fonts,
+All are plain static HTML with one shared stylesheet (the user guide carries its own). No JavaScript, no fonts,
 no CDN, no analytics — Play reviewers and users read these pages, so they load
 nothing third-party.
 
-Every page ends with the same footer row — Home · About the app · Privacy policy ·
+Every page ends with the same footer row — Home · About the app · User guide · Sample CSV files · Privacy policy ·
 Delete account · Terms of service · Data safety, each page omitting itself — so
 any page reaches every other. A new page has to be added to all of them.
+
+Every page except the two `verify-*` pages has a side menu, written by hand: a new or renamed `<h2>` needs an `id`, its line
+in `<nav class="rail">` and a "Back to top" link before the next one. The look matches the generated docs
+(`scripts/docs/template/base.css`): change both together.
 
 `.nojekyll` is required: GitHub Pages runs Jekyll by default, which silently
 drops files and folders whose names begin with an underscore. Keep it, and avoid
@@ -45,14 +51,14 @@ empty public repository that contains nothing else.
 ## Setup
 
 The public repo is **`sathishreddy48/orderbooking-nest-privacy`**, cloned locally
-at `~/orderbooking-nest-privacy`. It holds these pages at its **root** and
+at `~/NEST/MobileApp/orderbooking-nest-privacy`. It holds these pages at its **root** and
 nothing else — no licence file (an open-source licence would contradict the
 "all rights reserved" footers) and no `.gitignore`.
 
 1. Copy the pages across and push:
 
    ```bash
-   cp site/*.html site/style.css site/.nojekyll ~/orderbooking-nest-privacy/ && git -C ~/orderbooking-nest-privacy add -A && git -C ~/orderbooking-nest-privacy commit -m "Update legal pages" && git -C ~/orderbooking-nest-privacy push
+   R=~/NEST/MobileApp/orderbooking-nest-privacy; cp site/*.html site/style.css site/.nojekyll $R/ && { [ ! -d site/images ] || cp -R site/images $R/; } && cp -R site/samples $R/ && git -C $R add -A && git -C $R commit -m "Update site pages" && git -C $R push
    ```
 
    (`site/README.md` is *not* copied — that repo keeps its own.)
