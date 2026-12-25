@@ -180,6 +180,7 @@ main h2,main h3,main h4{break-after:avoid}
 <a class="l3" href="#add-an-admin-or-an-agent">Add an Admin or an agent</a>
 <a class="l3" href="#approve-a-new-phone">Approve a new phone</a>
 <a class="l3" href="#create-a-bill">Create a bill</a>
+<a class="l3" href="#choose-which-agents-see-a-bill">Choose which agents see a bill</a>
 <a class="l3" href="#approve-collections">Approve collections</a>
 <a class="l3" href="#pay-your-suppliers">Pay your suppliers</a>
 <a class="l3" href="#see-your-reports">See your reports</a>
@@ -249,9 +250,9 @@ sync, the phone sends them when the connection is back, also while the app is cl
 </ol>
 <p>While the trial runs, the home screen shows how many days are left.</p>
 <div class="callout c-warning" role="note">
-<p>During the free trial, orders, bills and payments are kept on this phone only. Uninstalling the app removes them.
-Up to 100 customers, 100 products and 100 suppliers are saved in the cloud. Any more are kept on this phone only, and upload
-after you buy a licence.
+<p>The free trial saves up to 100 customers, 100 products, 100 suppliers, 50 orders and 50 bills with their collections in the
+cloud. Any more are kept on this phone only, and upload after you buy a licence. Supplier bills and payments are kept on
+this phone only. Uninstalling the app removes whatever is only on the phone. A purchased licence has no limit.
 CSV import is not available on the trial; it comes with a purchased licence.</p>
 </div>
 <h3 id="activate-with-a-licence-key">Activate with a licence key</h3>
@@ -395,7 +396,7 @@ next time.</p>
 <li>Tap an order to open it. You see the customer, the status, the items and the total quantity.</li>
 <li>Tap the pencil to change the items, then <strong>SAVE CHANGES</strong>. Tap the bin to delete the order. Both are on the card and inside the order. A billed order cannot be changed, so its card does not show them.</li>
 </ol>
-<p>A deleted order can be brought back for 30 days. See <a href="#bring-back-something-you-deleted">Recycle Bin</a>.</p>
+<p>Your Super Admin can bring a deleted order back for 30 days. See <a href="#bring-back-something-you-deleted">Recycle Bin</a>.</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>My Orders list</figcaption></figure><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Order details</figcaption></figure></div>
 <div class="callout c-note" role="note">
 <p>An order marked <strong>Bill Generated</strong> or <strong>Shipped</strong> is locked, because a bill was made from it. Ask your Super Admin
@@ -403,7 +404,7 @@ before you change its status back to <strong>Pending</strong> to edit it.</p>
 </div>
 <h3 id="collect-a-payment">Collect a payment</h3>
 <ol>
-<li>Tap <strong>My Collections</strong> on the home screen. To collect on a bill that another agent booked, tap <strong>All Collections</strong>.</li>
+<li>Tap <strong>My Collections</strong> on the home screen. It lists every bill you may collect on, whoever made it.</li>
 <li>Find the bill by customer or bill number and tap it.</li>
 <li>Check <strong>Balance</strong>, then tap the <strong>+</strong> button beside <strong>Payment History</strong>.</li>
 <li>Type the amount you received. It cannot be more than the pending amount.</li>
@@ -587,7 +588,7 @@ for the Super Admin.</p>
 <ol>
 <li>On the home screen, tap <strong>User Management</strong>.</li>
 <li>Tap <strong>Add Admin</strong> or <strong>Add Agent</strong>.</li>
-<li>Fill in the name, mobile number, username and a password of at least 4 characters. Choose a username with care: it
+<li>Fill in the name, mobile number, username and a password of at least 6 characters. Choose a username with care: it
 cannot be changed.</li>
 <li>Tap <strong>Add User</strong>.</li>
 </ol>
@@ -608,6 +609,13 @@ can have.</p>
 Sign in again with your own password while online, and the phone is yours again at once.</p>
 </div>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Cloud Management with a pending request</figcaption></figure></div>
+<p><strong>If two people swap phones,</strong> you approve both phones, the same way:</p>
+<ol>
+<li>On each phone, open <strong>Settings</strong>, tap <strong>Sync now</strong>, then log out.</li>
+<li>The two people exchange phones and sign in, with internet on.</li>
+<li>Approve both under <strong>Pending requests</strong>. Until then they can look at the data but not add or change anything.</li>
+</ol>
+<p>You can approve a swap between Agents and Admins. A swap with <strong>your</strong> phone is approved by NEST Logistics.</p>
 <div class="callout c-warning" role="note">
 <p>If a phone is lost or someone leaves, tap <strong>Revoke</strong> beside it under <strong>Approved phones</strong>. That phone stops sending and
 receiving your data.</p>
@@ -624,6 +632,14 @@ left to collect.</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Create Bill</figcaption></figure></div>
 <p><strong>To see one agent's bills,</strong> swipe the <strong>AGENTS</strong> cards at the top of <strong>Collections</strong> and tap one. Each card shows how many bills
 the agent has and the balance left to collect. Tap the back arrow for all bills.</p>
+<h3 id="choose-which-agents-see-a-bill">Choose which agents see a bill</h3>
+<p>Every agent sees every bill. You can take one bill away from an agent.</p>
+<ol>
+<li>Open <strong>Collections</strong> and tap the bill.</li>
+<li>Beside <strong>Who can see this bill</strong>, tap <strong>Change</strong>.</li>
+<li>Turn an agent off. The bill leaves their phone at its next sync. Turn the agent on to give it back.</li>
+</ol>
+<p>Money the agent already collected is kept. You can do the same in the Desktop app, in the bill's panel.</p>
 <h3 id="approve-collections">Approve collections</h3>
 <p>When someone records a customer payment, it waits for you. Count the cash, then decide.</p>
 <ol>
@@ -679,18 +695,19 @@ for the cheque number or UPI reference.</p>
 <li>Choose the kind of record, such as <strong>Orders</strong> or <strong>Customers</strong>.</li>
 <li>Tap <strong>Restore</strong> beside the record.</li>
 </ol>
-<p>Agents and Admins have this too. Customer payments cannot be restored.</p>
+<p>The Super Admin and Admins have the Recycle Bin. Only the Super Admin sees supplier records in it. Customer payments cannot be restored.</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Recycle Bin</figcaption></figure></div>
 <h3 id="find-old-orders-and-bills">Find old orders and bills</h3>
 <p>Old orders and fully paid bills move to <strong>Archives</strong> on their own, which keeps the app fast. Unpaid bills never move.
 Nothing is lost.</p>
+<p>The Super Admin and Admins see orders and bills. Agents see the old bills only.</p>
 <ol>
 <li>At the bottom of the home screen, under <strong>Archives</strong>, tap <strong>Orders</strong> or <strong>Bills</strong>.</li>
 <li>Choose the year. Tap <strong>Download CSV</strong> to save the list.</li>
 <li>If an order is not there, tap <strong>Get older orders from the cloud</strong>, choose the dates and tap <strong>Download from cloud</strong>. This
 needs sync and internet.</li>
 </ol>
-<p>To choose how soon records move, open <strong>Settings</strong> → <strong>DATA</strong> → <strong>Archives</strong> and pick a number of days under <strong>Archive after</strong>.</p>
+<p>The Super Admin or an Admin chooses how soon records move on their phone: open <strong>Settings</strong> → <strong>DATA</strong> → <strong>Archives</strong> and pick a number of days under <strong>Archive after</strong>.</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Archived orders</figcaption></figure></div>
 <p class="totop"><a href="#top">Back to top</a></p>
 <h2 id="6-settings-and-your-account">6. Settings and your account</h2>
@@ -702,7 +719,7 @@ needs sync and internet.</li>
 <tr><td><strong>SYNC</strong></td><td>Whether this phone syncs, and <strong>Sync now</strong></td></tr>
 <tr><td><strong>PREFERENCES</strong></td><td>Language, theme and what the lists show</td></tr>
 <tr><td><strong>ORGANISATION</strong></td><td>Your organisation's name, code and ID, its icon (Super Admin), and the time zone</td></tr>
-<tr><td><strong>DATA</strong></td><td>Recycle Bin and archive periods, and data cleanup</td></tr>
+<tr><td><strong>DATA</strong></td><td>Recycle Bin and archive periods, and data cleanup (Super Admin and Admin)</td></tr>
 <tr><td><strong>DESKTOP</strong></td><td><strong>Link desktop app</strong> (Super Admin)</td></tr>
 <tr><td><strong>SECURITY</strong></td><td><strong>Data Encryption Status</strong> (Super Admin): check that your cloud data is encrypted</td></tr>
 <tr><td><strong>ACCOUNT</strong></td><td>Change your password, delete your account</td></tr>
@@ -737,7 +754,8 @@ will look. For a wide logo, choose Rectangle.</li>
 <h3 id="change-the-language-or-colours">Change the language or colours</h3>
 <p>Tap <strong>PREFERENCES</strong>, then:</p>
 <ul>
-<li><strong>Language:</strong> choose English, Telugu, Hindi, Tamil or Gujarati. Some text may still show in English.</li>
+<li><strong>Language:</strong> choose English, Telugu, Hindi, Tamil or Gujarati. The privacy policy, month names, offer texts and exported
+files stay in English.</li>
 <li><strong>Theme:</strong> choose the colours you like. Both change at once, on this phone only.</li>
 </ul>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Language and theme</figcaption></figure></div>
@@ -820,7 +838,7 @@ stores is in the <a href="https://sathishreddy48.github.io/orderbooking-nest-pri
 <tr><td><strong>Amount + Discount Exceeds Balance</strong></td><td>The amount and the discount together are more than the customer owes. Lower one of them</td></tr>
 <tr><td>You cannot edit a payment</td><td>It is approved, or someone else collected it. Ask your Super Admin</td></tr>
 <tr><td><strong>Over-payment – review</strong></td><td>Two people collected on the same bill. Ask your Super Admin to check both payments</td></tr>
-<tr><td>A bill disappeared</td><td>Fully paid bills move to <strong>Archives</strong> in time. A bill made in the Desktop app shows only while the desktop allows it</td></tr>
+<tr><td>A bill disappeared</td><td>Fully paid bills move to <strong>Archives</strong> in time. A bill made in the Desktop app shows only while the desktop allows it. For an agent, the Super Admin may have taken the bill away: ask them</td></tr>
 </tbody></table></div>
 <h3 id="sending-data">Sending data</h3>
 <div class="tscroll"><table>
