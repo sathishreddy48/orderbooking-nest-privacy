@@ -23,7 +23,9 @@ body {
   font: 16px/1.6 "Segoe UI", "Open Sans", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 header, .layout, footer { max-width: 1528px; margin: 0 auto; }
-header { padding: 2.5rem 0 .75rem; }
+header { padding: 2.5rem 0 .75rem; display: flex; align-items: center; gap: 1rem; }
+.brand { flex: none; }
+.brand img { display: block; width: 64px; height: 64px; }
 .layout {
   display: grid;
   grid-template-columns: clamp(230px, 26vw, 400px) minmax(0, 1fr);
@@ -32,7 +34,8 @@ header { padding: 2.5rem 0 .75rem; }
 }
 main { min-width: 0; max-width: 965px; }
 
-/* The side menu */
+/* The side menu: every page, with the open page's sections under it. The user guide has the same rules in
+   scripts/docs/buildHtml.js (SITE_CSS): change both. */
 nav.rail {
   position: sticky;
   top: 20px;
@@ -48,6 +51,8 @@ nav.rail a {
   text-decoration: none;
 }
 nav.rail a:hover { text-decoration: underline; }
+nav.rail a[aria-current] { border-left-color: var(--accent); color: var(--text); font-weight: 600; }
+nav.rail .sections a { padding: 5px 12px 5px 28px; font-size: 14.5px; }
 .totop { margin: 1.5rem 0 0; }
 .totop a { text-decoration: none; }
 .totop a:hover { text-decoration: underline; }
@@ -88,7 +93,12 @@ th { background: var(--card); font-weight: 600; }
 
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  nav.rail { position: static; max-height: 60vh; }
+  nav.rail { position: static; max-height: none; display: flex; flex-wrap: wrap; gap: 0 8px; }
+  nav.rail .page { border-left: 0; border-bottom: 2px solid transparent; padding: 9px 8px; }
+  nav.rail .page[aria-current] { border-bottom-color: var(--accent); }
+  nav.rail .sections { order: 1; flex: 1 0 100%; margin-top: 12px; }
+  nav.rail .sections a { padding-left: 12px; }
+  .brand img { width: 48px; height: 48px; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media print { nav.rail, .totop { display: none; } .layout { display: block; } }

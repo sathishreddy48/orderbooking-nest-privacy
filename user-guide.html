@@ -5,6 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VitaraOne Order Booking: User Guide</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 /* The look of the Microsoft privacy notice (2026-12-21): white page, Segoe UI, blue links, a plain side menu with a
    grey line on its left. Light only on purpose. site/style.css carries the same values for the public pages. */
@@ -126,21 +128,45 @@ main h2,main h3,main h4{break-after:avoid}
 .shots figure{width:150px}
 .tscroll{overflow:visible}
 }
+header.top .wrap{display:flex;align-items:center;gap:16px}
+header.top .eyebrow{margin-top:0}
+.brand{flex:none}
+.brand img{display:block;width:64px;height:64px}
+nav.rail a[aria-current]{border-left-color:var(--accent);color:var(--fg);font-weight:600}
+nav.rail .sections a{padding:5px 12px 5px 28px;font-size:14.5px}
+nav.rail .sections a.l3{padding-left:44px;font-size:14px}
+@media (max-width:900px){
+nav.rail{max-height:none;display:flex;flex-wrap:wrap;gap:0 8px}
+nav.rail .page{border-left:0;border-bottom:2px solid transparent;padding:9px 8px}
+nav.rail .page[aria-current]{border-bottom-color:var(--accent)}
+nav.rail .sections{order:1;flex:1 0 100%;margin-top:12px;max-height:60vh;overflow:auto}
+nav.rail .sections a{padding-left:12px}
+nav.rail .sections a.l3{padding-left:28px}
+.brand img{width:48px;height:48px}
+}
 </style>
 </head>
 <body id="top">
 <header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.png" width="64" height="64" alt="VitaraOne home"></a>
+  <div>
   <div class="eyebrow">VitaraOne Order Booking · Help</div>
   <h1>VitaraOne Order Booking: User Guide</h1>
+  </div>
 </div></header>
 
 <div class="wrap"><div class="layout">
-  <nav class="rail" aria-label="Sections">
+  <nav class="rail" aria-label="Pages and sections">
+<a class="page" href="index.html">Home</a>
+<a class="page" href="about.html">About the app</a>
+<a class="page" href="user-guide.html" aria-current="page">User guide</a>
+<div class="sections">
 <div class="grp"><a class="l2" href="#1-getting-started">1. Getting started</a><div class="sub">
 <a class="l3" href="#install-the-app">Install the app</a>
 <a class="l3" href="#update-the-app">Update the app</a>
 <a class="l3" href="#start-a-free-trial">Start a free trial</a>
 <a class="l3" href="#activate-with-a-licence-key">Activate with a licence key</a>
+<a class="l3" href="#when-a-licence-ends">When a licence ends</a>
 <a class="l3" href="#set-up-your-business">Set up your business</a>
 <a class="l3" href="#join-a-business-that-already-uses-the-app">Join a business that already uses the app</a>
 <a class="l3" href="#sign-in-and-sign-out">Sign in and sign out</a>
@@ -157,10 +183,13 @@ main h2,main h3,main h4{break-after:avoid}
 <a class="l3" href="#place-an-order">Place an order</a>
 <a class="l3" href="#see-change-or-delete-an-order">See, change or delete an order</a>
 <a class="l3" href="#collect-a-payment">Collect a payment</a>
+<a class="l3" href="#send-a-bill-to-a-customer">Send a bill to a customer</a>
 <a class="l3" href="#correct-a-payment-you-recorded">Correct a payment you recorded</a>
 <a class="l3" href="#follow-payment-reminders">Follow payment reminders</a>
 <a class="l3" href="#check-which-shops-you-have-covered">Check which shops you have covered</a>
 <a class="l3" href="#see-your-collection-reports">See your collection reports</a>
+<a class="l3" href="#send-a-customer-their-statement">Send a customer their statement</a>
+<a class="l3" href="#share-a-report">Share a report</a>
 <a class="l3" href="#see-customers-and-products">See customers and products</a>
 </div></div>
 <div class="grp"><a class="l2" href="#4-admin-guide">4. Admin guide</a><div class="sub">
@@ -188,6 +217,7 @@ main h2,main h3,main h4{break-after:avoid}
 <a class="l3" href="#find-old-orders-and-bills">Find old orders and bills</a>
 </div></div>
 <div class="grp"><a class="l2" href="#6-settings-and-your-account">6. Settings and your account</a><div class="sub">
+<a class="l3" href="#app-lock-and-screenshots">App lock and screenshots</a>
 <a class="l3" href="#change-your-password">Change your password</a>
 <a class="l3" href="#change-your-name-or-photo">Change your name or photo</a>
 <a class="l3" href="#add-your-organisations-icon-super-admin">Add your organisation's icon (Super Admin)</a>
@@ -206,6 +236,12 @@ main h2,main h3,main h4{break-after:avoid}
 <a class="l3" href="#contact-support">Contact support</a>
 </div></div>
 <div class="grp"><a class="l2" href="#8-words-used-in-the-app">8. Words used in the app</a></div>
+</div>
+<a class="page" href="sample-csv.html">Sample CSV files</a>
+<a class="page" href="privacy-policy.html">Privacy policy</a>
+<a class="page" href="delete-account.html">Delete account</a>
+<a class="page" href="terms.html">Terms of service</a>
+<a class="page" href="data-safety.html">Data safety</a>
   </nav>
   <main>
 <p>This guide shows how to take orders, raise bills and collect payments with <strong>VitaraOne Order Booking</strong> on an Android
@@ -250,10 +286,10 @@ sync, the phone sends them when the connection is back, also while the app is cl
 </ol>
 <p>While the trial runs, the home screen shows how many days are left.</p>
 <div class="callout c-warning" role="note">
-<p>The free trial saves up to 100 customers, 100 products, 100 suppliers, 50 orders and 50 bills with their collections in the
-cloud. Any more are kept on this phone only, and upload after you buy a licence. Supplier bills and payments are kept on
-this phone only. Uninstalling the app removes whatever is only on the phone. A purchased licence has no limit.
-CSV import is not available on the trial; it comes with a purchased licence.</p>
+<p>The free trial saves up to 50 customers, 50 products, 50 orders, 50 customer bills, 10 suppliers and 10 supplier bills in the
+cloud, with their payments. Any more are kept on this phone only, and upload after you buy a licence. Uninstalling the app
+removes whatever is only on the phone. A purchased licence has no limit.
+CSV import, the reports, Scan Order and Link desktop app are grey on the trial. They come with a purchased licence.</p>
 </div>
 <h3 id="activate-with-a-licence-key">Activate with a licence key</h3>
 <ol>
@@ -266,6 +302,20 @@ CSV import is not available on the trial; it comes with a purchased licence.</p>
 <div class="callout c-note" role="note">
 <p>A key works only on the phone it was made for. A new phone needs a new key.</p>
 </div>
+<h3 id="when-a-licence-ends">When a licence ends</h3>
+<p>The whole organisation shares one date: the date of the <strong>Super Admin's</strong> licence. Every phone that has joined shows it.</p>
+<div class="tscroll"><table>
+<thead><tr><th>When</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>Last 30 days</td><td>A banner shows how many days are left</td></tr>
+<tr><td>First 7 days after the date</td><td>You can view and export, but not add or change. Nothing syncs</td></tr>
+<tr><td>After that</td><td>The app shows <strong>Licence Expired</strong> until the licence is renewed</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Super Admin:</strong> send us your Device ID and type the new key. Your data stays on the phone, and waiting records upload after the renewal.</li>
+<li><strong>Admin and Agent:</strong> you need no new key. When your Super Admin has renewed, connect to the internet and tap <strong>Check again</strong>.</li>
+</ul>
+<p>A free trial shows its banner in the last 10 days. After it ends you can still view and export.</p>
 <h3 id="set-up-your-business">Set up your business</h3>
 <p>Do this once, on the Super Admin's phone. The person who does it becomes the Super Admin. You need internet for this.</p>
 <ol>
@@ -426,6 +476,12 @@ reached the cloud (<strong>Pending sync</strong> until then).</p>
 <tr><td><strong>Approved</strong></td><td>Checked and accepted. The payment also shows who approved it. It can no longer be changed</td></tr>
 <tr><td><strong>Rejected</strong></td><td>The payment no longer counts and the balance went back up. The reason is shown. Collect again if needed</td></tr>
 </tbody></table></div>
+<h3 id="send-a-bill-to-a-customer">Send a bill to a customer</h3>
+<ol>
+<li>Open the bill and tap the share button at the top right.</li>
+<li>Choose <strong>Share PDF</strong>, <strong>Save or print</strong>, or <strong>Share as text</strong>.</li>
+</ol>
+<p>The bill shows its amounts and the payments that count. A corrected or rejected payment is left out.</p>
 <h3 id="correct-a-payment-you-recorded">Correct a payment you recorded</h3>
 <ol>
 <li>Open the bill and find the payment under <strong>Payment History</strong>.</li>
@@ -454,9 +510,24 @@ reached the cloud (<strong>Pending sync</strong> until then).</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Beat Coverage</figcaption></figure></div>
 <h3 id="see-your-collection-reports">See your collection reports</h3>
 <ul>
-<li><strong>Date Wise bills</strong> shows what you collected each day. Tap the date line to choose other dates.</li>
-<li><strong>Customer Wise bills</strong> shows what each customer still owes.</li>
+<li><strong>Date Wise Collections</strong> shows every payment you collected, day by day, with its bill and receipt number. The total is at the end. Tap the date line to
+choose other dates.</li>
+<li><strong>Customer Wise Balances</strong> shows what each customer still owes, and how much is paid in %.</li>
+<li><strong>Customer Bills</strong> shows the bills of one customer. Choose the customer first.</li>
+<li><strong>Pending Bills by Age</strong> shows the unpaid bills by the days since the bill date, the oldest first.</li>
+<li><strong>Customer Statement</strong> shows one customer's bills and payments in date order, with the balance after each. See
+<a href="#send-a-customer-their-statement">Send a customer their statement</a>.</li>
 </ul>
+<h3 id="send-a-customer-their-statement">Send a customer their statement</h3>
+<ol>
+<li>On the home screen, tap <strong>Customer Statement</strong> and choose the customer.</li>
+<li>Tap the date line to change the dates. What was owed before them is the <strong>Opening balance</strong>.</li>
+<li>Tap the share button at the top right and choose <strong>Share PDF</strong>.</li>
+</ol>
+<p>Two customers with the same name are two lines in the list: check the phone number. On an agent's phone the statement holds only the bills that agent can see.</p>
+<h3 id="share-a-report">Share a report</h3>
+<p><strong>Share a report as a PDF:</strong> open the report, tap the share button at the top right and choose <strong>Share PDF</strong> (WhatsApp, email and
+so on) or <strong>Save or print</strong>. The file holds what the report shows, with the dates or search you chose, and works without internet.</p>
 <h3 id="see-customers-and-products">See customers and products</h3>
 <p>Tap <strong>Customers</strong> or <strong>Products</strong> on the home screen. You can search and view them. To correct one, ask your Admin or Super
 Admin.</p>
@@ -539,7 +610,7 @@ You see your Agents; a Super Admin sees Admins too.</p>
 <p>CSV import needs a purchased licence. On the free trial the <strong>Import</strong> button (the round one with a down arrow) is grey.</p>
 </div>
 <ol>
-<li>First turn on <strong>Settings</strong> → <strong>PREFERENCES</strong> → <strong>Show Import / Export</strong>. You do this once.</li>
+<li>First, on the home screen under <strong>DATA</strong>, tap <strong>Data settings</strong> and turn on <strong>Show Import / Export</strong>. You do this once.</li>
 <li>Open the list you want, such as <strong>Inventory</strong> or <strong>Customers</strong>, and tap <strong>Import</strong>, the round button with a down
 arrow at the top.</li>
 <li>Read <strong>CSV Format</strong> on the screen. It lists the column names your file needs. To start from a ready file, tap
@@ -559,11 +630,16 @@ list.</p>
 <div class="tscroll"><table>
 <thead><tr><th>Tile</th><th>Shows</th></tr></thead>
 <tbody>
-<tr><td><strong>Date Wise bills</strong></td><td>Payments collected each day, with who collected them</td></tr>
-<tr><td><strong>Customer Wise</strong></td><td>What each customer owes: due, discount, paid and balance</td></tr>
+<tr><td><strong>Date Wise Collections</strong></td><td>Every payment, day by day, with who collected it, and the total</td></tr>
+<tr><td><strong>Agent Wise Collections</strong></td><td>What each person collected in the dates you choose, with their payments</td></tr>
+<tr><td><strong>Customer Wise Balances</strong></td><td>What each customer owes: due, discount, paid and balance</td></tr>
+<tr><td><strong>Customer Bills</strong></td><td>The bills of the customer you choose</td></tr>
+<tr><td><strong>Pending Bills by Age</strong></td><td>Unpaid bills by the days since the bill date, the oldest first</td></tr>
+<tr><td><strong>Customer Statement</strong></td><td>One customer's bills and payments with the balance after each, to send to them</td></tr>
 <tr><td><strong>Beat Coverage</strong></td><td>Customers with and without an order in the month</td></tr>
 </tbody></table></div>
-<div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Collection Report</figcaption></figure></div>
+<div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Date Wise Collections</figcaption></figure></div>
+<p>To send or print a report, see <a href="#share-a-report">Share a report</a>. For a statement, see <a href="#send-a-customer-their-statement">Send a customer their statement</a>.</p>
 <p class="totop"><a href="#top">Back to top</a></p>
 <h2 id="5-super-admin-guide">5. Super Admin guide</h2>
 <p>The Super Admin can do everything an <a href="#3-agent-guide">Agent</a> and an <a href="#4-admin-guide">Admin</a> can. The tasks below are only
@@ -580,8 +656,8 @@ for the Super Admin.</p>
 <h3 id="find-your-organisation-id">Find your Organisation ID</h3>
 <p>Your team needs this to join.</p>
 <ol>
-<li>Tap the <strong>Settings</strong> tab.</li>
-<li>Tap <strong>ORGANISATION</strong>, then <strong>Organisation details</strong>. The ID is beside <strong>Organisation ID</strong>.</li>
+<li>On the home screen, under <strong>ADMIN</strong>, tap <strong>Organisation</strong>.</li>
+<li>The ID is beside <strong>Organisation ID</strong>. Tap it to copy it.</li>
 </ol>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Organisation details with the Organisation ID</figcaption></figure></div>
 <h3 id="add-an-admin-or-an-agent">Add an Admin or an agent</h3>
@@ -611,7 +687,7 @@ Sign in again with your own password while online, and the phone is yours again 
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Cloud Management with a pending request</figcaption></figure></div>
 <p><strong>If two people swap phones,</strong> you approve both phones, the same way:</p>
 <ol>
-<li>On each phone, open <strong>Settings</strong>, tap <strong>Sync now</strong>, then log out.</li>
+<li>On each phone, tap <strong>Sync</strong> on the home screen, tap <strong>Sync now</strong>, then log out.</li>
 <li>The two people exchange phones and sign in, with internet on.</li>
 <li>Approve both under <strong>Pending requests</strong>. Until then they can look at the data but not add or change anything.</li>
 </ol>
@@ -675,19 +751,29 @@ open the supplier again and tap <strong>Upload image</strong>; it is kept <stron
 </ol>
 <p><strong>Record a payment:</strong> open the bill, tap the <strong>+</strong> button beside <strong>Payment History</strong>, type the amount and tap <strong>Save Payment</strong>. Use <strong>Payment Details</strong>
 for the cheque number or UPI reference.</p>
-<p><strong>Supplier Payment Reports</strong> shows what you still owe each supplier.</p>
+<p><strong>Supplier Wise Balances</strong> shows what you still owe each supplier. <strong>Supplier Bills</strong> shows the bills of one supplier. <strong>Date Wise Supplier Payments</strong> shows what you paid each day and who paid it.</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Supplier Payments list</figcaption></figure><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Recording a payment to a supplier</figcaption></figure></div>
 <h3 id="see-your-reports">See your reports</h3>
+<div class="callout c-note" role="note">
+<p>Reports need a purchased licence. On the free trial these tiles are grey.</p>
+</div>
 <div class="tscroll"><table>
 <thead><tr><th>Tile</th><th>Shows</th></tr></thead>
 <tbody>
-<tr><td><strong>Customer Wise bills</strong></td><td>What each customer still owes</td></tr>
-<tr><td><strong>Date Wise bills</strong></td><td>Payments collected each day</td></tr>
-<tr><td><strong>Settlement Wise</strong></td><td>Bills in a date range, with paid and balance. Appears if your licence includes it</td></tr>
-<tr><td><strong>Supplier Payment Reports</strong></td><td>What you owe each supplier</td></tr>
+<tr><td><strong>Customer Wise Balances</strong></td><td>What each customer still owes</td></tr>
+<tr><td><strong>Customer Bills</strong></td><td>The bills of the customer you choose, with the total and what is left</td></tr>
+<tr><td><strong>Date Wise Collections</strong></td><td>Every payment collected, day by day, and the total</td></tr>
+<tr><td><strong>Agent Wise Collections</strong></td><td>What each person collected in the dates you choose</td></tr>
+<tr><td><strong>Pending Bills by Age</strong></td><td>Unpaid bills by the days since the bill date, the oldest first</td></tr>
+<tr><td><strong>Customer Statement</strong></td><td>One customer's bills and payments with the balance after each. See <a href="#send-a-customer-their-statement">Send a customer their statement</a></td></tr>
+<tr><td><strong>Bill Wise Balances</strong></td><td>A card for each bill: what was owed, paid and left on each date, how much is paid in %, and its status</td></tr>
+<tr><td><strong>Supplier Wise Balances</strong></td><td>What you owe each supplier</td></tr>
+<tr><td><strong>Supplier Bills</strong></td><td>The bills of the supplier you choose, with the total and what is left</td></tr>
+<tr><td><strong>Date Wise Supplier Payments</strong></td><td>Every payment to a supplier, day by day, with who paid it, the total, and what is still due on those bills</td></tr>
 </tbody></table></div>
 <p>To change the dates, tap the date line at the top of the report, choose <strong>From</strong> and <strong>To</strong> and tap <strong>Apply</strong>.</p>
-<p>In a date-wise report each day is a card. Tap the card to see that day's bills or payments, and tap it again to close it.</p>
+<p><strong>Share a report as a PDF:</strong> open the report, tap the share button at the top right and choose <strong>Share PDF</strong> (WhatsApp, email and
+so on) or <strong>Save or print</strong>. The file holds what the report shows, with the dates or search you chose, and works without internet.</p>
 <h3 id="bring-back-something-you-deleted">Bring back something you deleted</h3>
 <p>The app asks you twice before it deletes anything. Deleted records then stay in the Recycle Bin for 30 days.</p>
 <ol>
@@ -707,7 +793,7 @@ Nothing is lost.</p>
 <li>If an order is not there, tap <strong>Get older orders from the cloud</strong>, choose the dates and tap <strong>Download from cloud</strong>. This
 needs sync and internet.</li>
 </ol>
-<p>The Super Admin or an Admin chooses how soon records move on their phone: open <strong>Settings</strong> → <strong>DATA</strong> → <strong>Archives</strong> and pick a number of days under <strong>Archive after</strong>.</p>
+<p>The Super Admin or an Admin chooses how soon records move on their phone: on the home screen, tap <strong>Data settings</strong> and pick a number of days under <strong>Archive after</strong>.</p>
 <div class="shots"><figure><div class="shot-space">Screenshot<br>coming soon</div><figcaption>Archived orders</figcaption></figure></div>
 <p class="totop"><a href="#top">Back to top</a></p>
 <h2 id="6-settings-and-your-account">6. Settings and your account</h2>
@@ -716,20 +802,32 @@ needs sync and internet.</li>
 <div class="tscroll"><table>
 <thead><tr><th>Section</th><th>What is in it</th></tr></thead>
 <tbody>
-<tr><td><strong>SYNC</strong></td><td>Whether this phone syncs, and <strong>Sync now</strong></td></tr>
-<tr><td><strong>PREFERENCES</strong></td><td>Language, theme and what the lists show</td></tr>
-<tr><td><strong>ORGANISATION</strong></td><td>Your organisation's name, code and ID, its icon (Super Admin), and the time zone</td></tr>
-<tr><td><strong>DATA</strong></td><td>Recycle Bin and archive periods, and data cleanup (Super Admin and Admin)</td></tr>
-<tr><td><strong>DESKTOP</strong></td><td><strong>Link desktop app</strong> (Super Admin)</td></tr>
-<tr><td><strong>SECURITY</strong></td><td><strong>Data Encryption Status</strong> (Super Admin): check that your cloud data is encrypted</td></tr>
-<tr><td><strong>ACCOUNT</strong></td><td>Change your password, delete your account</td></tr>
-<tr><td><strong>HELP</strong></td><td><strong>Report an issue</strong> to us</td></tr>
-<tr><td><strong>ABOUT</strong></td><td>Your licence, app version, Device ID and Organisation ID</td></tr>
+<tr><td><strong>PREFERENCES</strong></td><td>Language, theme, icon style and change history</td></tr>
+<tr><td><strong>ACCOUNT &amp; SECURITY</strong></td><td><strong>App lock</strong>, <strong>Allow screenshots</strong>, change your password, delete your account</td></tr>
+<tr><td><strong>ABOUT</strong></td><td>Your organisation, licence type (Free Trial, Partner or Paid) and its end date, app version, Device ID, Organisation ID and the time zone</td></tr>
 </tbody></table></div>
-<p>You see only the sections that apply to you.</p>
+<p>These pages have their own tile on the home screen. You see only the ones that apply to you:</p>
+<div class="tscroll"><table>
+<thead><tr><th>Tile</th><th>What is in it</th></tr></thead>
+<tbody>
+<tr><td><strong>Sync</strong></td><td>Whether this phone syncs, and <strong>Sync now</strong></td></tr>
+<tr><td><strong>Organisation</strong></td><td>Your organisation's name, code and ID (Super Admin and Admin), and its icon (Super Admin)</td></tr>
+<tr><td><strong>Link desktop app</strong></td><td>Connects the Desktop app (Super Admin, when sync is on). Needs a purchased licence</td></tr>
+<tr><td><strong>Report an issue</strong></td><td>Tells us what went wrong</td></tr>
+<tr><td><strong>Data Encryption Status</strong></td><td>Checks that your cloud data is encrypted (Super Admin, when sync is on)</td></tr>
+<tr><td><strong>Data settings</strong></td><td>Recycle Bin and archive periods, data cleanup, and <strong>Show Import / Export</strong> (Super Admin and Admin)</td></tr>
+</tbody></table></div>
+<h3 id="app-lock-and-screenshots">App lock and screenshots</h3>
+<p>The app asks for your phone's own fingerprint, face or PIN when you open it, and again after 5 minutes away. This keeps your business data safe if the phone is lost. If you cannot unlock it, tap <strong>Sign out</strong> and sign in again with your password.</p>
+<p>If nobody opens the app for 30 days, it asks for your password again. Your records stay on the phone.</p>
+<ul>
+<li>To stop it, open <strong>Settings</strong> → <strong>ACCOUNT &amp; SECURITY</strong> and turn off <strong>App lock</strong>. The phone asks for your lock once more.</li>
+<li>A phone with no screen lock is not locked. Set one in Android settings first.</li>
+<li>Screenshots and screen recordings are blocked. To take one, turn on <strong>Allow screenshots</strong> in the same place.</li>
+</ul>
 <h3 id="change-your-password">Change your password</h3>
 <ol>
-<li>Tap <strong>ACCOUNT</strong>, then <strong>Change Password</strong>.</li>
+<li>In <strong>Settings</strong>, tap <strong>ACCOUNT &amp; SECURITY</strong>, then <strong>Change Password</strong>.</li>
 <li>Type your <strong>Current Password</strong>, then the new one twice.</li>
 <li>Tap <strong>Update Password</strong>.</li>
 </ol>
@@ -741,7 +839,7 @@ needs sync and internet.</li>
 </ol>
 <h3 id="add-your-organisations-icon-super-admin">Add your organisation's icon (Super Admin)</h3>
 <ol>
-<li>In <strong>Settings</strong>, tap <strong>ORGANISATION</strong>, then <strong>Organisation icon</strong>.</li>
+<li>On the home screen, tap <strong>Organisation</strong>, then <strong>Organisation icon</strong>.</li>
 <li>Tap <strong>Upload image</strong>, choose a picture and crop it. A PNG with a transparent background
 looks best, square or round.</li>
 <li>Choose the <strong>Shape</strong> (Own shape, Round, Square or Rectangle) and the <strong>Border colour</strong>. <strong>Preview on Home</strong> shows how it
@@ -752,7 +850,7 @@ will look. For a wide logo, choose Rectangle.</li>
 <p>It shows next to your business name on the home screen. With sync on, your organisation's other phones get it too. Use
 <strong>Change image</strong> or <strong>Remove image</strong> the same way.</p>
 <h3 id="change-the-language-or-colours">Change the language or colours</h3>
-<p>Tap <strong>PREFERENCES</strong>, then:</p>
+<p>In <strong>Settings</strong>, tap <strong>PREFERENCES</strong>, then tap the current choice to open the list:</p>
 <ul>
 <li><strong>Language:</strong> choose English, Telugu, Hindi, Tamil or Gujarati. The privacy policy, month names, offer texts and exported
 files stay in English.</li>
@@ -762,7 +860,7 @@ files stay in English.</li>
 <h3 id="check-that-your-work-was-sent">Check that your work was sent</h3>
 <p>If your organisation uses sync:</p>
 <ol>
-<li>In <strong>Settings</strong>, tap <strong>SYNC</strong> and look at <strong>Pending uploads</strong>: the number of records waiting and failed.</li>
+<li>On the home screen, tap <strong>Sync</strong> and look at <strong>Pending uploads</strong>: the number of records waiting and failed.</li>
 <li>If some are waiting and you have internet, tap <strong>Sync now</strong>.</li>
 </ol>
 <p>You do not have to keep the app open. While it is closed, the phone checks about once an hour and sends what is waiting. To see
@@ -775,18 +873,19 @@ Customer bills and supplier bills show the same <strong>Cloud</strong> row, and 
 <h3 id="report-an-issue">Report an issue</h3>
 <p>If something does not work, tell us from the app:</p>
 <ol>
-<li>In <strong>Settings</strong>, tap <strong>HELP</strong>, then <strong>Report an issue</strong>.</li>
+<li>On the home screen, tap <strong>Report an issue</strong>.</li>
 <li>Write what you were doing and what happened. Do not write customer names or phone numbers.</li>
 <li>Add your mobile number if you want us to call you.</li>
+<li>Leave <strong>Attach error logs</strong> ticked: the logs help us find the problem. Untick it if you do not want to send them.</li>
 <li>Tap <strong>Send report</strong>.</li>
 </ol>
-<p>We also receive your username, role and organisation, your phone model and app version, and the app's error logs. Names, phone
-numbers and emails are removed from the logs. Without internet the report is saved and sent later.</p>
+<p>We also receive your username, role and organisation, and your phone model and app version. Names, phone numbers and emails are
+removed from the logs before they are sent. Without internet the report is saved and sent later.</p>
 <p>After several errors or a crash, the app asks whether you want to report them. Nothing is sent unless you tap <strong>Send report</strong>.</p>
 <h3 id="delete-your-account">Delete your account</h3>
 <p>This removes your own login. Your organisation's orders, bills and customers stay.</p>
 <ol>
-<li>Tap <strong>ACCOUNT</strong>, then <strong>Delete Account</strong>.</li>
+<li>In <strong>Settings</strong>, tap <strong>ACCOUNT &amp; SECURITY</strong>, then <strong>Delete Account</strong>.</li>
 <li>Type your password and tap <strong>Delete My Account</strong>, then <strong>Delete</strong> to confirm.</li>
 </ol>
 <h3 id="delete-your-organisations-data">Delete your organisation's data</h3>
@@ -809,7 +908,7 @@ stores is in the <a href="https://sathishreddy48.github.io/orderbooking-nest-pri
 <tr><td><strong>Login locked</strong></td><td>See <a href="#if-your-login-is-locked">If your login is locked</a></td></tr>
 <tr><td><strong>No internet connection</strong></td><td>Your details are not on this phone yet. Connect to the internet and try again</td></tr>
 <tr><td><strong>Invalid Licence Key</strong></td><td>Check each character. The key must be the one made for this phone's Device ID</td></tr>
-<tr><td><strong>Licence Expired</strong></td><td>Send us your Device ID from the same screen. We reply with a new key</td></tr>
+<tr><td><strong>Licence Expired</strong></td><td>Super Admin: send us your Device ID from the same screen. We reply with a new key. Admin or Agent: ask your Super Admin to renew, then tap <strong>Check again</strong></td></tr>
 <tr><td><strong>Free trial ended</strong></td><td>You can still view and export your data. To add or change anything, tap <strong>Enter key</strong> and type a licence key</td></tr>
 </tbody></table></div>
 <h3 id="joining">Joining</h3>
@@ -844,14 +943,14 @@ stores is in the <a href="https://sathishreddy48.github.io/orderbooking-nest-pri
 <div class="tscroll"><table>
 <thead><tr><th>Problem</th><th>What to do</th></tr></thead>
 <tbody>
-<tr><td>Records stay waiting</td><td>Check the internet, open the app and tap <strong>Sync now</strong> in <strong>Settings</strong> → <strong>SYNC</strong></td></tr>
+<tr><td>Records stay waiting</td><td>Check the internet, open the app and tap <strong>Sync</strong> on the home screen, then <strong>Sync now</strong></td></tr>
 <tr><td>Records are not sent while the app is closed</td><td>Android chooses the time. In the phone's battery settings, allow background use for the app. Do not use <strong>Force stop</strong>. Opening the app always sends them</td></tr>
-<tr><td>Records failed</td><td>Read the reason under the count in <strong>Settings</strong> → <strong>SYNC</strong>. If it stays, <a href="#contact-support">contact us</a></td></tr>
+<tr><td>Records failed</td><td>Tap <strong>Sync</strong> on the home screen and read the reason under the count. If it stays, <a href="#contact-support">contact us</a></td></tr>
 <tr><td>Another phone does not show your change</td><td>Open the app on both phones with internet and wait a minute</td></tr>
 </tbody></table></div>
 <h3 id="contact-support">Contact support</h3>
 <ul>
-<li>In the app, after you sign in: <a href="#report-an-issue">Report an issue</a>. This also sends us the error logs.</li>
+<li>In the app, after you sign in: <a href="#report-an-issue">Report an issue</a>. This also sends us the error logs, unless you untick <strong>Attach error logs</strong>.</li>
 <li>In the app, before you sign in: tap <strong>Email</strong> or <strong>WhatsApp</strong> on the activation screen.</li>
 <li>By email: <a href="mailto:contact@nestlogistics.in">contact@nestlogistics.in</a></li>
 </ul>
